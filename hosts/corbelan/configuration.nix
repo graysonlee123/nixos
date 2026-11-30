@@ -18,7 +18,7 @@
     label = "LG UltraGear 2k";
     resolution.x = 2560;
     resolution.y = 1440;
-    refreshRate = "59.951";
+    refreshRate = "99.946";
     position.x = 1646;
     position.y = -411;
     focusAtStartup = true;
