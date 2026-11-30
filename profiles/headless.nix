@@ -3,6 +3,7 @@
     ./base.nix
     ../modules/nixos/core/deploy-target.nix
     ../modules/nixos/services/adguardhome.nix
+    ../modules/nixos/services/attic.nix
     ../modules/nixos/services/caddy.nix
     ../modules/nixos/services/express-postmark.nix
     ../modules/nixos/services/gameservers.nix
