@@ -227,6 +227,10 @@ See [docs/garbage-collection.md](docs/garbage-collection.md).
 
 See [docs/harmonia.md](docs/harmonia.md).
 
+## Pinchflat
+
+See [docs/pinchflat.md](docs/pinchflat.md).
+
 ## Remote Deployment (Colmena)
 
 See [docs/colmena.md](docs/colmena.md).
