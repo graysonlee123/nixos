@@ -34,6 +34,10 @@
     # https://github.com/nix-community/nix-wrapper-modules
     wrappers.url = "github:nix-community/nix-wrapper-modules";
     wrappers.inputs.nixpkgs.follows = "nixpkgs-unstable";
+
+    # https://github.com/graysonlee123/vikunja-discord
+    vikunja-discord.url = "github:graysonlee123/vikunja-discord";
+    vikunja-discord.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs: let
@@ -76,6 +80,7 @@
             inputs.home-manager.nixosModules.default
             inputs.sops-nix.nixosModules.sops
             inputs.wrappers.nixosModules.niri
+            inputs.vikunja-discord.nixosModules.default
           ];
         };
       }

@@ -20,5 +20,6 @@
     ../modules/nixos/services/uptime-kuma.nix
     ../modules/nixos/services/vault.nix
     ../modules/nixos/services/vikunja.nix
+    ../modules/nixos/services/vikunja-discord.nix
   ];
 }

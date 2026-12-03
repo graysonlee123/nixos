@@ -328,6 +328,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
+        "vikunja-discord": "vikunja-discord",
         "wrappers": "wrappers",
         "wttrbar": "wttrbar"
       }
@@ -478,6 +479,26 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
+        "type": "github"
+      }
+    },
+    "vikunja-discord": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796252589,
+        "narHash": "sha256-42KuDZ7NTwDzTa9ZXmX6yCPjPhx6fTyU7HHFEwgzQZ4=",
+        "owner": "graysonlee123",
+        "repo": "vikunja-discord",
+        "rev": "bdebffdff66ad262f162e4378fb6ffca27bc59d3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "graysonlee123",
+        "repo": "vikunja-discord",
         "type": "github"
       }
     },
