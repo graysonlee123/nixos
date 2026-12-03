@@ -25,6 +25,7 @@
 | 7777  | TCP      | Terraria                  | 0.0.0.0                 | Yes             | Game server                                  |
 | 8081  | TCP      | MeTube                    | 127.0.0.1               | No              | Behind Caddy (container)                     |
 | 8096  | TCP      | Jellyfin                  | 127.0.0.1               | No              | Behind Caddy, bound in-app                   |
+| 8100  | TCP      | Attic (atticd)            | 127.0.0.1               | No              | Behind Caddy                                 |
 | 8384  | TCP      | Syncthing GUI             | 127.0.0.1               | No              | Behind Caddy                                 |
 | 8945  | TCP      | Pinchflat                 | 0.0.0.0                 | No              | Firewall blocks, no bind option              |
 | 9090  | TCP      | Linkding                  | 127.0.0.1               | No              | Docker port mapping                          |
@@ -51,6 +52,7 @@
   - Services connect through `/run/postgresql`
   - No remote access; use SSH to query
 - linkding data lives at `/var/lib/linkding`
+- Attic NAR storage at `/var/lib/private/atticd/storage` (DynamicUser; `/var/lib/atticd` is a symlink), metadata in PostgreSQL DB `atticd`
 - MeTube downloads land in `/var/lib/metube` (`gray:users`; not backed up)
 - Valheim world zips in `/var/lib/gameservers/valheim/<name>/config/backups`; hourly, skipped after 1h with no players (`BACKUPS_IF_IDLE=false`)
 - Journald keeps 2 weeks / 2G (override of base 1 week / 512M) so monthly vault prune/check logs survive
@@ -126,6 +128,25 @@ Then, containers within the "foo" network will be able to reach each other.
 Native NixOS services (e.g. Vikunja) run as system users matching their DB username. PostgreSQL peer auth works directly over Unix socket at `/run/postgresql` -- no password needed, UID maps to the correct DB role.
 
 This is the key difference: host-level services use peer auth via socket, containerized services use password auth via TCP over the docker bridge.
+
+## Attic
+
+Nix binary cache at `https://attic.lab.ggantek.net/` (Tailscale only, via the `*.lab` CNAME). Module: `modules/nixos/services/attic.nix`.
+
+JWT signing key lives in sops at `services/atticd/token` and reaches atticd as `ATTIC_SERVER_TOKEN_RS256_SECRET_BASE64`. It must be a base64-encoded PKCS1 RSA key, on one line:
+
+```shell
+sops set secrets/headless.yaml '["services"]["atticd"]["token"]' \
+  "\"$(openssl genrsa -traditional 4096 | base64 -w0)\""
+```
+
+A raw PEM value fails with `RS256 cannot be decoded: Base64Error(InvalidByte(0, 45))`. Rotating this key invalidates every issued token.
+
+Mint tokens on Sulaco (atticd keeps no copy, save the output):
+
+```shell
+sudo atticd-atticadm make-token --sub <label> --validity 1y --pull '<cache>' --push '<cache>'
+```
 
 ## Jellyfin
 
