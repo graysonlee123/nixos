@@ -367,6 +367,7 @@ in {
                 app-id = "^chrome-pommaclcbfghclhalboakcipcmmndhcj-";
               }
             ];
+            open-focused = false;
             open-on-output = config.displays.secondary.id;
           }
           // lib.optionalAttrs (config.host.formFactor.type != "laptop") {
