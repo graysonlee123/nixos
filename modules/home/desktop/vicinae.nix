@@ -1,5 +1,6 @@
 # vicinae.mkExtension def: https://github.com/nix-community/home-manager/blob/693e8ce0fb240a73c116a03cfd7b19269c87af88/modules/programs/vicinae/lib.nix
 {
+  inputs,
   config,
   pkgs,
   ...
@@ -93,13 +94,24 @@
     (mkSnippet "inspry-phone" "Inspry Phone" ";iph" "(470) 970-3903")
     (mkSnippet "inspry-email" "Inspry Email" ";iem" "hello@inspry.com")
   ];
+
   toStore = name: entries:
     pkgs.writeText "vicinae-${name}.json" (builtins.toJSON (map (e: e // {createdAt = 0;}) entries));
   shortcutsFile = toStore "shortcuts" shortcuts;
   snippetsFile = toStore "snippets" snippets;
+
+  # Use NixOS search's defined ElasticSearch schema version (from pinned input).
+  nixosSearchSchemaVersion = inputs.nixos-search.packages.x86_64-linux.frontend.ELASTICSEARCH_MAPPING_SCHEMA_VERSION;
+
+  # Release is defined in repository's `lib/.version` (no trailing new lines).
+  nixosVersion = builtins.readFile "${inputs.nixpkgs}/lib/.version";
+
+  # Release is defined in repository's `release.json`, extract it.
+  homemangerVersion = (builtins.fromJSON (builtins.readFile "${inputs.home-manager}/release.json")).release;
 in {
   systemd.user.services.vicinae = {
     # Vicinae has no reload IPC; sd-switch restarts once when either store changes.
+    # The settings below (programs.vicinae.settings) also trigger restart on store path change.
     Unit.X-Restart-Triggers = ["${shortcutsFile}" "${snippetsFile}"];
     # Setcap'd wrapper from modules/nixos/desktop/vicinae.nix (snippet expansion).
     Service.Environment = "VICINAE_INPUT_SERVER_BIN=/run/wrappers/bin/vicinae-input-server";
@@ -108,15 +120,72 @@ in {
   programs.vicinae = {
     enable = true;
     settings = {
+      telemetry.system_info = false;
       pop_to_root_on_close = true;
-      theme = {
-        name = "stylix";
+      font.normal.family = config.stylix.fonts.sansSerif.name;
+      theme.name = "stylix";
+
+      # Find provider IDs with `vicinae cmd ls` (outputs `<provider>:<command>`).
+      #
+      # For top-level settings, run `vicinae config default`.
+      #
+      # For built-in provider preferences, (`files`, `clipboard`, ...), read the C++ source.
+      # I found it most useful to use a variation of `rg "PreferenceMeta"`. For built-in commands,
+      # use `<provider>.entrypoints.<command>`.
+      #
+      # For third-party extensions, read the `preferences` array in the extension's `package.json`.
+      providers = {
+        # Copy on enter instead of paste-to-app.
+        clipboard.entrypoints.history.preferences.defaultAction = "copy";
+
+        # Snippet undo (backspace right after expansion) fires on key press; VS Code
+        # drops injected backspaces while the real one is held, leaving e.g. "→;ar".
+        snippets.preferences.undo = false;
+
+        # Disable various providers/commands.
+        "@knoopx/nix".entrypoints.pull-requests.enabled = false;
+        "@knoopx/nix".entrypoints.flake-packages.enabled = false;
+        browser-extension.enabled = false;
+        core.entrypoints.about.enabled = false;
+        core.entrypoints.forget-telemetry.enabled = false;
+        core.entrypoints.inspect-local-storage.enabled = false;
+        core.entrypoints.keybind-settings.enabled = false;
+        core.entrypoints.manage-fallback.enabled = false;
+        core.entrypoints.oauth-token-store.enabled = false;
+        core.entrypoints.reload-scripts.enabled = false;
+        core.entrypoints.search-builtin-icon.enabled = false;
+        core.entrypoints.sponsor.enabled = false;
+        developer.enabled = false;
+        files.enabled = false;
+        files.preferences.autoIndexing = false;
+        manage-shortcuts.entrypoints.create.enabled = false;
+        raycast-compat.enabled = false;
+        snippets.entrypoints.create.enabled = false;
+        system.enabled = false; # Contains volume, one-off commands, app browser
+        theme.entrypoints.set.enabled = false;
+        wm.enabled = false;
+
+        # TODO: disable each power:hibernate, power:sleep, power:suspend?
+
+        # Set Nix extension's query URLs.
+        #
+        # Credentials for search.nixos.org are published at
+        # NixOS/nixos-search → `frontend/src/index.js`. They should be
+        # base64-encoded, e.g. `printf '%s' "<user>:<pass>" | base64`.
+        #
+        # Do not use `echo`, at least without `-n`, as it appends a trailing newline (`\n`).
+        #
+        # `searchUrl` format = `https://search.nixos.org/backend/latest-<schema>-nixos-<channel>/_search`.
+        #
+        # Can query manually (e.g. cURL) by appending query arg, e.g. `?q=<query>`.
+        #
+        # Querying extranix.com (home manager options) does not require authentication.
+        "@knoopx/nix".preferences = {
+          searchUrl = "https://search.nixos.org/backend/latest-${nixosSearchSchemaVersion}-nixos-${nixosVersion}/_search";
+          authToken = "YVdWU0FMWHBadjpYOGdQSG56TDUyd0ZFZWt1eHNmUTljU2g=";
+          homeManagerOptionsUrl = "https://home-manager-options.extranix.com/data/options-master.json?query=&release=release-${homemangerVersion}";
+        };
       };
-      # Clipboard history: Enter copies instead of pasting into focused app.
-      providers.clipboard.entrypoints.history.preferences.defaultAction = "copy";
-      # Snippet undo (backspace right after expansion) fires on key press; VS Code
-      # drops injected backspaces while the real one is held, leaving e.g. "→;ar".
-      providers.snippets.preferences.undo = false;
     };
     extensions = [
       (config.lib.vicinae.mkExtension {
@@ -140,6 +209,8 @@ in {
         };
       })
     ];
+
+    # Run Vicinae as a systemd unit (`vicinae server`).
     systemd = {
       enable = true;
       target = "graphical-session.target";

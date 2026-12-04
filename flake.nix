@@ -38,6 +38,10 @@
     # https://github.com/graysonlee123/vikunja-discord
     vikunja-discord.url = "github:graysonlee123/vikunja-discord";
     vikunja-discord.inputs.nixpkgs.follows = "nixpkgs";
+
+    # https://github.com/NixOS/nixos-search
+    nixos-search.url = "github:NixOS/nixos-search";
+    nixos-search.inputs.nixpkgs.follows = "nixpkgs-unstable";
   };
 
   outputs = inputs: let
