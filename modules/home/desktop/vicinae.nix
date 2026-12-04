@@ -187,17 +187,24 @@ in {
         };
       };
     };
-    extensions = [
+    extensions = let
+      # TODO: Make a flake input
+      vicinaeExtensionsSrc = pkgs.fetchFromGitHub {
+        owner = "vicinaehq";
+        repo = "extensions";
+        rev = "62bcab8ca590d37c8443cb2aee2e83ef656e389f";
+        sha256 = "sha256-j3g10f7sHHPbcN6tQIJmKatyOANJzHc5o9zAQlNrnOw=";
+      };
+    in [
       (config.lib.vicinae.mkExtension {
         name = "nix";
         src =
-          pkgs.fetchFromGitHub {
-            owner = "vicinaehq";
-            repo = "extensions";
-            rev = "62bcab8ca590d37c8443cb2aee2e83ef656e389f";
-            sha256 = "sha256-j3g10f7sHHPbcN6tQIJmKatyOANJzHc5o9zAQlNrnOw=";
-          }
+          vicinaeExtensionsSrc
           + /extensions/nix;
+      })
+      (config.lib.vicinae.mkExtension {
+        name = "mullvad";
+        src = vicinaeExtensionsSrc + /extensions/mullvad;
       })
       (config.lib.vicinae.mkExtension {
         name = "gtoolbox";
