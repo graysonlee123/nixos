@@ -211,6 +211,10 @@ in {
         src = vicinaeExtensionsSrc + /extensions/niri-monitors;
       })
       (config.lib.vicinae.mkExtension {
+        name = "protondb-search";
+        src = vicinaeExtensionsSrc + /extensions/protondb-search;
+      })
+      (config.lib.vicinae.mkExtension {
         name = "gtoolbox";
         src = pkgs.fetchFromGitHub {
           owner = "graysonlee123";
