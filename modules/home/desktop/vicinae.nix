@@ -207,6 +207,10 @@ in {
         src = vicinaeExtensionsSrc + /extensions/mullvad;
       })
       (config.lib.vicinae.mkExtension {
+        name = "niri-monitors";
+        src = vicinaeExtensionsSrc + /extensions/niri-monitors;
+      })
+      (config.lib.vicinae.mkExtension {
         name = "gtoolbox";
         src = pkgs.fetchFromGitHub {
           owner = "graysonlee123";
