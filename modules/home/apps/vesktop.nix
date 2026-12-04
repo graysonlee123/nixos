@@ -31,4 +31,7 @@
       };
     };
   };
+
+  # Around early December 2026, Vesktop started replacing the symlink; force it here on rebuilds
+  home.file."/home/gray/.config/vesktop/settings.json".force = true;
 }
