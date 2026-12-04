@@ -192,8 +192,8 @@ in {
       vicinaeExtensionsSrc = pkgs.fetchFromGitHub {
         owner = "vicinaehq";
         repo = "extensions";
-        rev = "62bcab8ca590d37c8443cb2aee2e83ef656e389f";
-        sha256 = "sha256-j3g10f7sHHPbcN6tQIJmKatyOANJzHc5o9zAQlNrnOw=";
+        rev = "85282aa0fee6a3b8563db89f1874833c9e33e231";
+        sha256 = "sha256-XMuPu1ycx4aXiBuxwabMSAMYGhimZaEvfkPSf0GgneY=";
       };
     in [
       (config.lib.vicinae.mkExtension {
