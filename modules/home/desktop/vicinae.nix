@@ -108,6 +108,9 @@
 
   # Release is defined in repository's `release.json`, extract it.
   homemangerVersion = (builtins.fromJSON (builtins.readFile "${inputs.home-manager}/release.json")).release;
+
+  # Wrapper for mkVicinaeExtension using current host platform.
+  mkExtension = inputs.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkVicinaeExtension;
 in {
   systemd.user.services.vicinae = {
     # Vicinae has no reload IPC; sd-switch restarts once when either store changes.
@@ -119,6 +122,7 @@ in {
 
   programs.vicinae = {
     enable = true;
+    package = inputs.vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default;
     settings = {
       telemetry.system_info = false;
       pop_to_root_on_close = true;
@@ -187,35 +191,14 @@ in {
         };
       };
     };
-    extensions = let
-      # TODO: Make a flake input
-      vicinaeExtensionsSrc = pkgs.fetchFromGitHub {
-        owner = "vicinaehq";
-        repo = "extensions";
-        rev = "85282aa0fee6a3b8563db89f1874833c9e33e231";
-        sha256 = "sha256-XMuPu1ycx4aXiBuxwabMSAMYGhimZaEvfkPSf0GgneY=";
-      };
-    in [
-      (config.lib.vicinae.mkExtension {
-        name = "nix";
-        src =
-          vicinaeExtensionsSrc
-          + /extensions/nix;
-      })
-      (config.lib.vicinae.mkExtension {
-        name = "mullvad";
-        src = vicinaeExtensionsSrc + /extensions/mullvad;
-      })
-      (config.lib.vicinae.mkExtension {
-        name = "niri-monitors";
-        src = vicinaeExtensionsSrc + /extensions/niri-monitors;
-      })
-      (config.lib.vicinae.mkExtension {
-        name = "protondb-search";
-        src = vicinaeExtensionsSrc + /extensions/protondb-search;
-      })
-      (config.lib.vicinae.mkExtension {
+    extensions = [
+      inputs.vicinae-extensions.packages.x86_64-linux.nix
+      inputs.vicinae-extensions.packages.x86_64-linux.mullvad
+      inputs.vicinae-extensions.packages.x86_64-linux.niri-monitors
+      inputs.vicinae-extensions.packages.x86_64-linux.protondb-search
+      (mkExtension {
         name = "gtoolbox";
+        version = "0";
         src = pkgs.fetchFromGitHub {
           owner = "graysonlee123";
           repo = "gtoolbox";

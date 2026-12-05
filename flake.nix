@@ -42,6 +42,23 @@
     # https://github.com/NixOS/nixos-search
     nixos-search.url = "github:NixOS/nixos-search";
     nixos-search.inputs.nixpkgs.follows = "nixpkgs-unstable";
+
+    # https://github.com/vicinaehq/vicinae
+    #
+    # This (locked) revision is served on Cachix, where as `/tag/v0.31.0` is not.
+    #
+    # `follows` intentionally ignored, in order to hit binary cache. This does mean that
+    # an additional copy of nixpkgs is used.
+    #
+    # As of December 5th 2026, only commits on `main` are pushed to the binary cache.
+    vicinae.url = "github:vicinaehq/vicinae?rev=41e761197ddf9d9b1d415d82094165a4531d117b";
+
+    # https://github.com/vicinaehq/extensions
+    #
+    # Extensions don't seem to ever cache (December 2026), so always build locally and follow inputs.
+    vicinae-extensions.url = "github:vicinaehq/extensions?rev=abaaecbca784aa977390ceef749086ef648bce74";
+    vicinae-extensions.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    vicinae-extensions.inputs.vicinae.follows = "vicinae";
   };
 
   outputs = inputs: let
