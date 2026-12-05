@@ -182,15 +182,28 @@ in {
         theme.entrypoints.set.enabled = false;
         wm.enabled = false;
 
-        #
+        # Claude Code for chats, OpenAI for dictation.
         ai.preferences = {
           providers.claude-code = {
             type = "claude-code";
             fields = {};
           };
+          providers.openai = {
+            type = "openai";
+            fields = {};
+          };
           defaultModel = "claude-code:sonnet";
           instructions = "Keep answers short unless explicitly told otherwise.";
           enableTools = true;
+        };
+
+        # Use OpenAI provider for dictation.
+        dictation.preferences = {
+          model = "openai:gpt-4o-transcribe";
+          language = "auto";
+          sound = true;
+          pauseMedia = true;
+          dictationAction = "paste";
         };
 
         # TODO: disable each power:hibernate, power:sleep, power:suspend?
