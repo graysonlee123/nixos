@@ -206,6 +206,8 @@ in {
           dictationAction = "paste";
         };
 
+        # TODO: Dictation's custom vocabulary defined at /home/gray/.local/share/vicinae/dictation-vocabulary.json, make declarative.
+
         # TODO: disable each power:hibernate, power:sleep, power:suspend?
 
         # Set Nix extension's query URLs.
