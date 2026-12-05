@@ -117,7 +117,12 @@ in {
     # The settings below (programs.vicinae.settings) also trigger restart on store path change.
     Unit.X-Restart-Triggers = ["${shortcutsFile}" "${snippetsFile}"];
     # Setcap'd wrapper from modules/nixos/desktop/vicinae.nix (snippet expansion).
-    Service.Environment = "VICINAE_INPUT_SERVER_BIN=/run/wrappers/bin/vicinae-input-server";
+    Service.Environment = [
+      "VICINAE_INPUT_SERVER_BIN=/run/wrappers/bin/vicinae-input-server"
+      # claude-agent-acp (AI provider, via npx) defaults to the SDK's bundled FHS binary,
+      # which can't run on NixOS. Point it at the Nix-built CLI instead.
+      "CLAUDE_CODE_EXECUTABLE=${config.programs.claude-code.finalPackage}/bin/claude"
+    ];
   };
 
   programs.vicinae = {
@@ -128,6 +133,13 @@ in {
       pop_to_root_on_close = true;
       font.normal.family = config.stylix.fonts.sansSerif.name;
       theme.name = "stylix";
+      encrypt_sensitive_data = true;
+
+      fallbacks = [
+        "ai:quick"
+        "shortcuts:duckduckgo"
+        "shortcuts:google"
+      ];
 
       # Find provider IDs with `vicinae cmd ls` (outputs `<provider>:<command>`).
       #
@@ -163,11 +175,23 @@ in {
         files.enabled = false;
         files.preferences.autoIndexing = false;
         manage-shortcuts.entrypoints.create.enabled = false;
+        media.enabled = false;
         raycast-compat.enabled = false;
         snippets.entrypoints.create.enabled = false;
         system.enabled = false; # Contains volume, one-off commands, app browser
         theme.entrypoints.set.enabled = false;
         wm.enabled = false;
+
+        #
+        ai.preferences = {
+          providers.claude-code = {
+            type = "claude-code";
+            fields = {};
+          };
+          defaultModel = "claude-code:sonnet";
+          instructions = "Keep answers short unless explicitly told otherwise.";
+          enableTools = true;
+        };
 
         # TODO: disable each power:hibernate, power:sleep, power:suspend?
 
