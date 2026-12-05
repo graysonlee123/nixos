@@ -135,10 +135,23 @@ in {
       theme.name = "stylix";
       encrypt_sensitive_data = true;
 
+      # Order matters.
       fallbacks = [
         "ai:quick"
         "shortcuts:duckduckgo"
         "shortcuts:google"
+      ];
+
+      # Order matters.
+      favorites = [
+        "clipboard:history"
+        "core:search-emojis"
+        "dictation:dictate"
+        "notes:create"
+        "notes:search"
+        "ai:quick"
+        "ai:chat"
+        "ai:conversations"
       ];
 
       # Find provider IDs with `vicinae cmd ls` (outputs `<provider>:<command>`).
