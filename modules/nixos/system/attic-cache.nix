@@ -16,9 +16,11 @@
     [ -n "$OUT_PATHS" ] || exit 0
     # Skip fast when off-tailnet (any HTTP response counts as reachable).
     ${pkgs.curl}/bin/curl -s -o /dev/null --connect-timeout 3 https://${domain}/ || exit 0
+    # --no-closure: only push what was just built (deps built locally get
+    # their own hook run); closure walk costs seconds per derivation.
     # shellcheck disable=SC2086
     ${pkgs.coreutils}/bin/timeout 120 \
-      ${pkgs.attic-client}/bin/attic push main $OUT_PATHS \
+      ${pkgs.attic-client}/bin/attic push --no-closure main $OUT_PATHS \
       || echo "attic-push-hook: push failed, ignoring" >&2
     exit 0
   '';

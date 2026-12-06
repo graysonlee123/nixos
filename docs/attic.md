@@ -13,7 +13,7 @@ attic CLI (gray) --config.toml--^                                 |-- PostgreSQL
 
 - **Server**: `atticd` in monolithic mode on Sulaco, behind Caddy. Cache name `main`.
 - **Pull**: nix daemon queries `https://attic.lab.ggantek.net/main` as a substituter, authenticating with a netrc rendered from sops. Cache is private (unauthenticated requests get 401).
-- **Push (auto)**: `nix.settings.post-build-hook` runs `attic push main $OUT_PATHS` as root after every local build, using `/run/secrets/rendered/attic/config.toml`. 120s timeout, failures ignored. Paths on cache.nixos.org are skipped by attic.
+- **Push (auto)**: `nix.settings.post-build-hook` runs `attic push --no-closure main $OUT_PATHS` as root after every local build, using `/run/secrets/rendered/attic/config.toml`. 120s timeout, failures ignored. Paths on cache.nixos.org are skipped by attic.
 - **Push (manual)**: `attic` CLI, pre-configured from sops as server `main`.
 - **Priority**: cache.nixos.org (priority 40) is checked before attic (41), so attic only serves paths upstream lacks.
 - **Off-tailnet**: `connect-timeout = 5` + `fallback = true`, so an unreachable cache costs a few seconds, not a hang.
