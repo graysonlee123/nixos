@@ -1,5 +1,5 @@
 # Attic CLI, pre-logged-in to the Sulaco cache via sops (replaces `attic login`).
-# Usage: attic push lab <store-path>
+# Usage: attic push main <store-path>
 {
   osConfig,
   config,

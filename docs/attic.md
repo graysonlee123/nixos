@@ -13,7 +13,8 @@ attic CLI (gray) --config.toml--^                                 |-- PostgreSQL
 
 - **Server**: `atticd` in monolithic mode on Sulaco, behind Caddy. Cache name `main`.
 - **Pull**: nix daemon queries `https://attic.lab.ggantek.net/main` as a substituter, authenticating with a netrc rendered from sops. Cache is private (unauthenticated requests get 401).
-- **Push**: manual, via the `attic` CLI, pre-configured from sops as server `main`.
+- **Push (auto)**: `nix.settings.post-build-hook` runs `attic push main $OUT_PATHS` as root after every local build, using `/run/secrets/rendered/attic/config.toml`. 120s timeout, failures ignored. Paths on cache.nixos.org are skipped by attic.
+- **Push (manual)**: `attic` CLI, pre-configured from sops as server `main`.
 - **Priority**: cache.nixos.org (priority 40) is checked before attic (41), so attic only serves paths upstream lacks.
 - **Off-tailnet**: `connect-timeout = 5` + `fallback = true`, so an unreachable cache costs a few seconds, not a hang.
 
@@ -27,6 +28,7 @@ attic CLI (gray) --config.toml--^                                 |-- PostgreSQL
 `attic/token` is rendered twice:
 
 - System: `/run/secrets/rendered/nix/netrc` (root), set as `nix.settings.netrc-file`
+- System: `/run/secrets/rendered/attic/config.toml` (root), used by post-build-hook
 - Home Manager: `~/.config/attic/config.toml` (gray, `0400`)
 
 ## Requirements
@@ -92,6 +94,8 @@ attic cache info main
 ```
 
 ## Gotchas
+
+- **Hook blocks builds**: post-build-hook is synchronous; big outputs pause the build loop while uploading. Off-tailnet, a 3s curl probe skips the push.
 
 - **First switch on a host**: netrc doesn't exist until activation, so that rebuild gets 401s from attic and falls back to upstream. Harmless; later rebuilds use the cache.
 - **Token expiry**: tokens minted with `--validity 1y`. When expired, pulls silently fall back to upstream and pushes fail with 401. Mint a new one and update `attic/token`.
