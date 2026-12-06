@@ -614,6 +614,11 @@ in {
 
         "Mod+Grave".spawn = "swaylock";
 
+        # Vicinae commands
+        "Mod+V".spawn-sh = "vicinae cmd launch clipboard:history";
+        "Mod+G".spawn-sh = "vicinae cmd launch notes:create";
+        "Mod+U".spawn-sh = "vicinae cmd launch ai:quick";
+
         "Mod+Escape" = _: {
           props.allow-inhibiting = false;
           content.toggle-keyboard-shortcuts-inhibit = _: {};
