@@ -61,6 +61,12 @@ in rec {
       devices = ["nostromo" "corbelan" "sulaco"];
       homePath = ".claude/projects";
     };
+    VicinaeNotes = {
+      id = "vicinae-notes";
+      devices = builtins.attrNames devices;
+      inherit versioning;
+      homePath = ".local/share/vicinae/notes";
+    };
   };
   ignorePatterns = ''
     .git
