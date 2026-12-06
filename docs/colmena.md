@@ -49,7 +49,9 @@ colmena apply dry-activate      # push and show what would change
 colmena apply boot              # activate on next boot
 ```
 
-Colmena builds on the deploying machine by default, then copies the closure to the target.
+Colmena builds on the deploying machine by default, then copies the closure to the target. The target substitutes from its own caches first (`--substitute-on-destination`; disable with `--no-substitute`), so only paths missing from every cache go over SSH.
+
+Sulaco sets `deployment.buildOnTarget = true`: the deployer only evaluates and copies the `.drv` files; Sulaco builds them with its own store and caches (including Attic). `colmena build` therefore needs Sulaco reachable.
 
 ### New files
 

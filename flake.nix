@@ -68,20 +68,24 @@
       config.allowUnfree = true;
     };
 
-    # NixOS hosts. Values turn into target host for colmena.
+    # NixOS hosts. Values = colmena deployment.* options.
     mainHosts = {
-      nostromo = null;
-      corbelan = null;
-      sulaco = "sulaco";
+      nostromo.targetHost = null;
+      corbelan.targetHost = null;
+      sulaco = {
+        targetHost = "sulaco";
+        buildOnTarget = true; # build on Sulaco; reuses its store + caches, skips uploading local builds
+      };
     };
 
-    # Make a node module, given a name and target host.
-    mkNode = name: targetHost: {config, ...}: {
-      deployment = {
-        inherit targetHost;
-        targetUser = config.users.users.gray.name;
-        allowLocalDeployment = true;
-      };
+    # Make a node module, attrs merge into deployment..
+    mkNode = name: attrs: {config, ...}: {
+      deployment =
+        {
+          targetUser = config.users.users.gray.name;
+          allowLocalDeployment = true;
+        }
+        // attrs;
       imports = [./hosts/${name}/configuration.nix];
     };
   in {
