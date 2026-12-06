@@ -226,6 +226,10 @@ See [docs/garbage-collection.md](docs/garbage-collection.md).
 
 See [docs/pinchflat.md](docs/pinchflat.md).
 
+## Binary Cache (Attic)
+
+See [docs/attic.md](docs/attic.md).
+
 ## Remote Deployment (Colmena)
 
 See [docs/colmena.md](docs/colmena.md).

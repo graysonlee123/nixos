@@ -131,22 +131,7 @@ This is the key difference: host-level services use peer auth via socket, contai
 
 ## Attic
 
-Nix binary cache at `https://attic.lab.ggantek.net/` (Tailscale only, via the `*.lab` CNAME). Module: `modules/nixos/services/attic.nix`.
-
-JWT signing key lives in sops at `services/atticd/token` and reaches atticd as `ATTIC_SERVER_TOKEN_RS256_SECRET_BASE64`. It must be a base64-encoded PKCS1 RSA key, on one line:
-
-```shell
-sops set secrets/headless.yaml '["services"]["atticd"]["token"]' \
-  "\"$(openssl genrsa -traditional 4096 | base64 -w0)\""
-```
-
-A raw PEM value fails with `RS256 cannot be decoded: Base64Error(InvalidByte(0, 45))`. Rotating this key invalidates every issued token.
-
-Mint tokens on Sulaco (atticd keeps no copy, save the output):
-
-```shell
-sudo atticd-atticadm make-token --sub <label> --validity 1y --pull '<cache>' --push '<cache>'
-```
+See [attic.md](attic.md).
 
 ## Jellyfin
 

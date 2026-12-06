@@ -20,6 +20,7 @@
     ../modules/nixos/network/networking.nix
     ../modules/nixos/network/openssh.nix
     ../modules/nixos/network/tailscale.nix
+    ../modules/nixos/system/attic-cache.nix
     ../modules/nixos/system/gcp.nix
     ../modules/nixos/system/pgadmin-overlay.nix
     ../modules/nixos/system/sops.nix
@@ -34,10 +35,12 @@
   };
 
   nix = {
-    settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
+    settings = {
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+    };
     gc = {
       automatic = true;
       dates = "daily";

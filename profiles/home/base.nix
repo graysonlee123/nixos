@@ -17,6 +17,7 @@
     ../../modules/home/cli/yazi.nix
     ../../modules/home/cli/zoxide.nix
     ../../modules/home/cli/zsh.nix
+    ../../modules/home/dev/attic.nix
     ../../modules/home/dev/claude-code.nix
     ../../modules/home/dev/git.nix
     ../../modules/home/dev/go.nix
