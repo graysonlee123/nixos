@@ -8,6 +8,12 @@
     ../../users/gray.nix
   ];
 
+  # BIOS (not managed by Nix): XMP Profile 1 enabled for the G.Skill Trident Z RGB
+  # F4-4000C18-16GTZR kit (2x16GB DDR4-4000 CL18). Was running at JEDEC 2666 before.
+  # Verified stable at 4000 MT/s with memtest86+ (8 passes, 0 errors, Dec 2026).
+  # If a BIOS reset/update reverts it, re-enable XMP. If instability appears, drop to 3600.
+  # Check: nix-shell -p dmidecode --run "sudo dmidecode -t memory" | grep "Configured Memory Speed"
+
   host.name = "nostromo";
   host.formFactor.type = "desktop";
   system.stateVersion = "25.11";
