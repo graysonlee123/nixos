@@ -186,7 +186,7 @@
         archiySrc = pkgs.fetchFromGitHub {
           owner = "tt-a1i";
           repo = "archify";
-          rev = "bdc4b0bbdce2288c57a46e8542f213600bce34a3";
+          rev = "9045d28304f325409b5170198633bb653fc203b9"; # Tag v3.3.5
           sha256 = "sha256-zIDaaimy6EhzwjuLnODCDLXr5EmyKiem2wy1m2LtGQc=";
         };
       in "${archiySrc}/archify"; # Don't pull in SKILLS.md solo; the skill requires other files/folders.
