@@ -187,7 +187,7 @@
           owner = "tt-a1i";
           repo = "archify";
           rev = "9045d28304f325409b5170198633bb653fc203b9"; # Tag v3.3.5
-          sha256 = "sha256-zIDaaimy6EhzwjuLnODCDLXr5EmyKiem2wy1m2LtGQc=";
+          sha256 = "sha256-rJXjW2LITWJIToZsDeKgWZUXdbKPsLjlPyCbOYSjhuo=";
         };
       in "${archiySrc}/archify"; # Don't pull in SKILLS.md solo; the skill requires other files/folders.
     };
