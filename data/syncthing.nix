@@ -31,7 +31,7 @@ in rec {
       autoAcceptFolders = true;
     };
     iphone = {
-      id = "WRRCWDT-PYIB3K3-E2FI3KO-NUXIJ5B-JRRJX6A-N3EQOV7-HCR2KNU-7FSMIAS";
+      id = "JOQNZGK-JLNS34G-PCUOE2U-WC32NTD-2RDD6BV-XDTJEZC-37E3FH4-PPS6BAK";
       addresses = [
         "tcp://${hosts.grayson-iphone.ips.tailscale}"
       ];
