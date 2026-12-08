@@ -182,6 +182,14 @@
       woocommerce-source-code = ../../../claude/skills/woocommerce-source-code;
       wp-discovery = ../../../claude/skills/wp-discovery;
       inspry-estimate = ../../../claude/skills/inspry-estimate;
+      archify = let
+        archiySrc = pkgs.fetchFromGitHub {
+          owner = "tt-a1i";
+          repo = "archify";
+          rev = "bdc4b0bbdce2288c57a46e8542f213600bce34a3";
+          sha256 = "sha256-zIDaaimy6EhzwjuLnODCDLXr5EmyKiem2wy1m2LtGQc=";
+        };
+      in "${archiySrc}/archify"; # Don't pull in SKILLS.md solo; the skill requires other files/folders.
     };
   };
 
