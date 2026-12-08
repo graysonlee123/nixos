@@ -19,7 +19,11 @@ in {
     settings = {
       general = {
         lock_cmd = "${pidof} swaylock || ${swaylock}";
-        before_sleep_cmd = "${loginctl} lock-session";
+        # Lock directly w/o grace: grace timer is monotonic, so it survives
+        # suspend and a keypress on resume would unlock.
+        before_sleep_cmd = "${pidof} swaylock || ${swaylock} -f --grace 0";
+        # 3 = hold sleep inhibitor until session-lock is actually up.
+        inhibit_sleep = 3;
         after_sleep_cmd = monitorsOn;
       };
 
