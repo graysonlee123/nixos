@@ -1,6 +1,7 @@
 {
   osConfig,
   pkgs,
+  pkgs-unstable,
   ...
 }: {
   imports = [
@@ -48,11 +49,11 @@
     httpie-desktop
     imagemagick
     jq
+    kdePackages.kdenlive
     nix-tree
     nixd
     nixfmt
     nload
-    openshot-qt
     pwgen
     rclone
     restic
