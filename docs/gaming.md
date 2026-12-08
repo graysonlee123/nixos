@@ -109,3 +109,13 @@ MANGOHUD_CONFIG=read_cfg,fps_limit=60 gamemoderun mangohud ./start_game_bepinex.
 ### RV There Yet
 
 Change "Selected Launch Option" to "Play with DirectX11" (frozen rendering fix).
+
+### Deadlock
+
+Set Steam's launch option to:
+
+```
+gamemoderun %command%
+```
+
+GameScope isn't needed.
