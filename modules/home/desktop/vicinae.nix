@@ -2,9 +2,21 @@
 {
   inputs,
   config,
+  osConfig,
   pkgs,
   ...
 }: let
+  # Replaces built-in power:logout, which calls logind TerminateSession. That
+  # kills the niri-session wrapper but leaves niri.service running in the user
+  # manager, so the next login fails with "A niri session is already running".
+  logOutScript = pkgs.writeShellScript "log-out" ''
+    # @vicinae.schemaVersion 1
+    # @vicinae.title Log Out
+    # @vicinae.mode silent
+    # @vicinae.packageName Power
+    exec ${osConfig.programs.niri.package}/bin/niri msg action quit --skip-confirmation
+  '';
+
   # Vicinae reads these JSON stores once at startup. Home Manager owns them as
   # read-only symlinks: Nix is the source of truth, GUI edits and usage counters
   # fail (logged warning only). Ids are fixed so `fallbacks` can reference them.
@@ -221,6 +233,9 @@ in {
 
         # TODO: Dictation's custom vocabulary defined at /home/gray/.local/share/vicinae/dictation-vocabulary.json, make declarative.
 
+        # Superseded by the niri-aware script command (see logOutScript).
+        power.entrypoints.logout.enabled = false;
+
         # TODO: disable each power:hibernate, power:sleep, power:suspend?
 
         # Set Nix extension's query URLs.
@@ -269,4 +284,5 @@ in {
 
   xdg.dataFile."vicinae/shortcuts/shortcuts.json".source = shortcutsFile;
   xdg.dataFile."vicinae/snippets/snippets.json".source = snippetsFile;
+  xdg.dataFile."vicinae/scripts/log-out.sh".source = logOutScript;
 }
