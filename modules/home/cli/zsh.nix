@@ -56,6 +56,15 @@
         bindkey "^X^E" edit-command-line
         bindkey "''${key[Up]}" history-substring-search-up
         bindkey "''${key[Down]}" history-substring-search-down
+
+        # history-substring-search leaves its highlight until the next search,
+        # and zsh stretches it over newly typed text. Drop it on any other key.
+        _hss_clear_highlight() {
+          [[ $LASTWIDGET == history-substring-search-* ]] && return
+          region_highlight=( "''${(@)region_highlight:#*memo=history-substring-search*}" )
+        }
+        autoload -Uz add-zle-hook-widget
+        add-zle-hook-widget line-pre-redraw _hss_clear_highlight
       ''
       + lib.optionalString config.programs.khal.enable ''
         eval "$(_KHAL_COMPLETE=zsh_source khal)"

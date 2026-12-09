@@ -15,7 +15,7 @@ Enabled through Home Manager options in `zsh.nix`:
 
 - **zsh-autosuggestions**: shows a grey suggestion from history. Press Right/End to accept it.
 - **zsh-syntax-highlighting**: colors commands as you type (red means the command wasn't found).
-- **zsh-history-substring-search**: Up/Down search history for lines containing what you've typed.
+- **zsh-history-substring-search**: Up/Down search history for lines containing what you've typed. The match is highlighted purple (found) or red (no more matches). A `line-pre-redraw` hook in `zsh.nix` clears that highlight on any other key. Without it, the highlight lingers and stretches over newly typed text.
 - **Completion**: `enableCompletion` (runs compinit).
 
 Shell integrations from other modules in the base profile: starship (prompt), fzf (Ctrl+R, Ctrl+T, Alt+C), zoxide (`z`), direnv + nix-direnv, yazi (`y`), and nix-index (command-not-found). Ghostty shell integration is on for headed hosts.
