@@ -88,8 +88,15 @@ in {
         (lib.mapAttrs' (
           name: srv: let
             fn = fileNameOf name srv;
+            # Also match raw HostName (e.g. IP typed into Thunar/lftp) so the
+            # right key/port apply. Skip if HostName is its own block.
+            matchHostName = srv.hostName != null && !(enabledKeys ? ${srv.hostName});
+            pattern =
+              if matchHostName
+              then "Host ${name} ${srv.hostName}"
+              else name;
           in
-            lib.nameValuePair name {
+            lib.nameValuePair pattern {
               identityFile = "${config.home.homeDirectory}/.ssh/${fn}";
               identitiesOnly = true;
               hostname = srv.hostName;
