@@ -646,6 +646,13 @@ in {
     package = config.wrappers.niri.wrapper;
   };
 
+  # niri.service lives in the user manager, not the login session. If the
+  # session is terminated without `niri msg action quit` (e.g. loginctl),
+  # niri keeps running until the user manager stops; logging in before then
+  # fails with "A niri session is already running". Shrink that window from
+  # the 10s default.
+  services.logind.settings.Login.UserStopDelaySec = 5;
+
   # File pickers: GTK3 dialog (Thunar's toolkit, Stylix-themed) instead of
   # GNOME's libadwaita one. Merges into the niri module's portal defaults.
   xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = "gtk";
