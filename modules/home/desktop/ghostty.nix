@@ -3,6 +3,8 @@
     enable = true;
     enableZshIntegration = true;
     settings.shell-integration-features = "ssh-env";
+    # Ctrl+Backspace sends ^? like plain Backspace; send ^W (backward-kill-word) instead
+    settings.keybind = ["ctrl+backspace=text:\\x17"];
     # background-opacity comes from stylix.opacity.terminal
 
     # Stay resident so new windows open instantly (no cold GTK/GPU start).

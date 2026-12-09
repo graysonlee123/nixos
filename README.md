@@ -174,7 +174,7 @@ Configured in `modules/nixos/desktop/niri.nix` via nix-wrapper-modules. `Mod+Shi
 
 - **Font**: Agave Nerd Font (Stylix monospace; Ghostty sets no font of its own)
 - **Theme**: Penumbra Dark Contrast Plus (Stylix base16 scheme, `modules/nixos/theme/stylix.nix`)
-- **Shell**: Zsh with Starship prompt
+- **Shell**: Zsh with Starship prompt. Plugins and keybinds: see [docs/zsh.md](docs/zsh.md).
 
 ### Git Configuration
 
