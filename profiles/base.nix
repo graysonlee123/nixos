@@ -22,7 +22,6 @@
     ../modules/nixos/network/tailscale.nix
     ../modules/nixos/system/attic-cache.nix
     ../modules/nixos/system/gcp.nix
-    ../modules/nixos/system/pgadmin-overlay.nix
     ../modules/nixos/system/sops.nix
     ../modules/nixos/theme/stylix.nix
   ];
