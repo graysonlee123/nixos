@@ -6,7 +6,7 @@ As of nixpkgs v26.11, OpenVPN no longer needed; it provides `nordvpn` (https://g
 
 ## Mullvad VPN
 
-Mullvad is managed via `services.mullvad-vpn` (system daemon) and includes a custom Waybar module (`modules/home/desktop/mullvad-waybar.nix`).
+Mullvad is managed via `services.mullvad-vpn` (system daemon); includes a GUI via `services.mullvad-vpn.gui.enable = true`, and pulls in a custom Waybar module (`modules/home/desktop/mullvad-waybar.nix`).
 
 **Waybar module behavior:**
 

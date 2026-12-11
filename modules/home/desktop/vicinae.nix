@@ -267,7 +267,6 @@ in {
     };
     extensions = [
       nixExtension
-      inputs.vicinae-extensions.packages.x86_64-linux.mullvad
       inputs.vicinae-extensions.packages.x86_64-linux.niri-monitors
       inputs.vicinae-extensions.packages.x86_64-linux.protondb-search
       (mkExtension {
