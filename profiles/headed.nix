@@ -27,5 +27,9 @@
   environment.systemPackages = with pkgs; [
     gnome-calculator
     swaybg
+    kdePackages.kmines
+    gnome-2048
+    kdePackages.kbreakout
+    domino-chain
   ];
 }
