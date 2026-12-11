@@ -123,6 +123,11 @@
 
   # Wrapper for mkVicinaeExtension using current host platform.
   mkExtension = inputs.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkVicinaeExtension;
+
+  # Provider ID = `@<author>/<install dir>`; install dir = derivation name
+  # (e.g. `@knoopx/vicinae-extension-nix-0`). Verify with `vicinae cmd ls`.
+  nixExtension = inputs.vicinae-extensions.packages.x86_64-linux.nix;
+  nixProvider = "@knoopx/${nixExtension.name}";
 in {
   systemd.user.services.vicinae = {
     # Vicinae has no reload IPC; sd-switch restarts once when either store changes.
@@ -184,8 +189,6 @@ in {
         snippets.preferences.undo = false;
 
         # Disable various providers/commands.
-        "@knoopx/nix".entrypoints.pull-requests.enabled = false;
-        "@knoopx/nix".entrypoints.flake-packages.enabled = false;
         browser-extension.enabled = false;
         core.entrypoints.about.enabled = false;
         core.entrypoints.forget-telemetry.enabled = false;
@@ -251,15 +254,19 @@ in {
         # Can query manually (e.g. cURL) by appending query arg, e.g. `?q=<query>`.
         #
         # Querying extranix.com (home manager options) does not require authentication.
-        "@knoopx/nix".preferences = {
-          searchUrl = "https://search.nixos.org/backend/latest-${nixosSearchSchemaVersion}-nixos-${nixosVersion}/_search";
-          authToken = "YVdWU0FMWHBadjpYOGdQSG56TDUyd0ZFZWt1eHNmUTljU2g=";
-          homeManagerOptionsUrl = "https://home-manager-options.extranix.com/data/options-master.json?query=&release=release-${homemangerVersion}";
+        ${nixProvider} = {
+          entrypoints.pull-requests.enabled = false;
+          entrypoints.flake-packages.enabled = false;
+          preferences = {
+            searchUrl = "https://search.nixos.org/backend/latest-${nixosSearchSchemaVersion}-nixos-${nixosVersion}/_search";
+            authToken = "YVdWU0FMWHBadjpYOGdQSG56TDUyd0ZFZWt1eHNmUTljU2g=";
+            homeManagerOptionsUrl = "https://home-manager-options.extranix.com/data/options-master.json?query=&release=release-${homemangerVersion}";
+          };
         };
       };
     };
     extensions = [
-      inputs.vicinae-extensions.packages.x86_64-linux.nix
+      nixExtension
       inputs.vicinae-extensions.packages.x86_64-linux.mullvad
       inputs.vicinae-extensions.packages.x86_64-linux.niri-monitors
       inputs.vicinae-extensions.packages.x86_64-linux.protondb-search
