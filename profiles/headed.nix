@@ -8,6 +8,7 @@
     ../modules/nixos/desktop/niri.nix
     ../modules/nixos/desktop/thunar.nix
     ../modules/nixos/desktop/vicinae.nix
+    ../modules/nixos/desktop/vlc.nix
     ../modules/nixos/gaming/gamemode.nix
     ../modules/nixos/gaming/gpu-screen-recorder.nix
     ../modules/nixos/gaming/steam.nix

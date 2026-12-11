@@ -1,0 +1,3 @@
+{
+  programs.vlc.enable = true;
+}

@@ -85,7 +85,6 @@
           '';
       }))
       typescript-language-server
-      vlc
       waylyrics
       wf-recorder
       wiremix
