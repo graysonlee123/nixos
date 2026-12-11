@@ -293,10 +293,17 @@ in {
       /* Pills instead of Stylix's underline. Extra specificity beats its
          .modules-left #workspaces button rules. */
       window#waybar .modules-left #workspaces button {
-        padding: 0 8px;
+        /* niri packs label at box start; theme min-width leaves dead space right of it */
+        min-width: 0;
+        padding: 0 6px;
         margin: 3px 2px 5px;
         border-radius: 6px;
         border-bottom: none;
+      }
+
+      /* Equal-width pills; label centers its own text (xalign 0.5) */
+      window#waybar .modules-left #workspaces button label {
+        min-width: 10px;
       }
 
       window#waybar .modules-left #workspaces button:hover {
