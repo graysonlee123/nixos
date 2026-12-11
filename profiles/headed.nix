@@ -17,6 +17,7 @@
     ../modules/nixos/hardware/udev.nix
     ../modules/nixos/hardware/upower.nix
     ../modules/nixos/network/mullvad.nix
+    ../modules/nixos/services/nordvpn.nix
     ../modules/nixos/security/1password.nix
     ../modules/nixos/security/clamav.nix
     ../modules/nixos/security/keyring.nix
