@@ -472,6 +472,16 @@ in {
             proportion = 0.33332;
           };
         }
+
+        # gnome-calculator: open floating
+        {
+          matches = [
+            {
+              app-id = "^org.gnome.Calculator$";
+            }
+          ];
+          open-floating = true;
+        }
       ];
 
       # Layer rules: same shape as window-rules, matched by namespace
