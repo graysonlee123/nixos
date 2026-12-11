@@ -42,7 +42,7 @@ in {
       };
       "links.${config.domains.lab}" = {
         extraConfig = ''
-          reverse_proxy localhost:${toString config.services.linkdingContainer.port}
+          reverse_proxy localhost:${toString config.services.linkding.port}
         '';
       };
       "pinchflat.${config.domains.lab}" = {

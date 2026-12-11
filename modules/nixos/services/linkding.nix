@@ -3,32 +3,30 @@
   config,
   ...
 }: let
-  cfg = config.services.linkdingContainer;
-  database = lib.findSingle (x: x == "linkding") null null config.services.postgresql.ensureDatabases;
   user =
     (lib.findSingle (x: x.name == "linkding") null null config.services.postgresql.ensureUsers).name;
 in {
-  options.services.linkdingContainer = {
-    enable = lib.mkEnableOption "Linkding";
-    port = lib.mkOption {
-      type = lib.types.port;
-      description = "Host container port.";
-      default = 9090;
-    };
+  sops.secrets = {
+    "services/postgres/linkding/superuser_username" = {};
+    "services/postgres/linkding/superuser_password" = {};
   };
 
-  config = lib.mkIf cfg.enable {
-    virtualisation.oci-containers.containers.linkding = {
-      image = "sissbruecker/linkding@sha256:0f75a89fceff820960cec7a1e5fe46519530e356b0de6b21ca38e8881b9f72e3";
-      volumes = ["/var/lib/linkding:/etc/linkding/data"];
-      ports = ["127.0.0.1:${toString cfg.port}:9090"];
-      environmentFiles = [config.sops.templates."postgres/linkding.env".path];
-      environment = {
-        LD_DB_ENGINE = "postgres";
-        LD_DB_DATABASE = database;
-        LD_DB_USER = user;
-        LD_DB_HOST = config.lan.dockerBridge;
-      };
-    };
+  sops.templates."postgres/linkding.env" = {
+    owner = config.services.linkding.user;
+    content = ''
+      LD_SUPERUSER_NAME=${config.sops.placeholder."services/postgres/linkding/superuser_username"}
+      LD_SUPERUSER_PASSWORD=${config.sops.placeholder."services/postgres/linkding/superuser_password"}
+    '';
+  };
+
+  services.linkding = {
+    enable = true;
+    address = "127.0.0.1";
+    dataDir = "/var/lib/linkding";
+    database.host = "/run/postgresql";
+    database.type = "postgres";
+    database.user = user;
+    environmentFile = config.sops.templates."postgres/linkding.env".path;
+    port = 9090;
   };
 }
