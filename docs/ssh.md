@@ -8,22 +8,9 @@ User SSH Configuration file (`~/.ssh/config`) is managed by `modules/home/system
 
 ## Host blocks
 
-**`github.com`**:
-
-Personal GitHub authentication.
-
 **`sulaco`, `sulaco.local`**:
 
 Used to SSH/SFTP into Sulaco. Use `sulaco` for TailScale path, `sulaco.local` for LAN.
-
-**`*.pressable.com`**:
-
-Used to SSH/SFTP into a website under the Inspry account.
-
-```shell
-ssh <site_username>@ssh.pressable.com
-lftp sftp://<site_username>@ssh.pressable.com
-```
 
 **`*.ssh.wpengine.net`**:
 
@@ -32,50 +19,3 @@ SSH only (no SFTP) for an environment.
 ```shell
 ssh <environment>@<environment>.ssh.wpengine.net
 ```
-
-**`bigscoots`**:
-
-SSH/SFTP into BigScoots server (contains all websites).
-
-```shell
-ssh bigscoots
-lftp sftp://bigscoots
-```
-
-**`spiritelectronics.com`**:
-
-SSH/SFTP into Spirit Electronics - Inspry Staging server.
-
-```shell
-ssh spiritelectronics.com
-lftp sftp://spiritelectronics.com
-```
-
-**`lacrawfish.com`**:
-
-LA Crawfish on BigScoots (user `nginx`, port 2222).
-
-**`moosetracks.com`**:
-
-Moose Tracks live and staging. Reuse the `bigscoots` key, user, and port.
-
-**`bitbucket.org`**:
-
-Authenticate into BitBucket repositories.
-
-**`inspry.github.com`**:
-
-Used for multi-account authentication (see [git.md](./git.md) for details).
-
-**`rocket.net`**:
-
-Rims Outlet sites on Rocket.net.
-
-```shell
-ssh <username>@rocket.net
-lftp sftp://<username>@rocket.net
-```
-
-**`ssh.dev.azure.com`**:
-
-Authenticate into Azure repositories.
