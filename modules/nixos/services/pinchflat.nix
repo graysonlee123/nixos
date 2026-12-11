@@ -9,4 +9,9 @@
       YT_DLP_WORKER_CONCURRENCY = "1";
     };
   };
+
+  nixpkgs.config.permittedInsecurePackages = [
+    # TODO: Remove after this gets patched
+    "pinchflat-2025.9.26"
+  ];
 }

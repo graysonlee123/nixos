@@ -51,22 +51,22 @@
       filezilla
       grim
       jdk25
-      jetbrains.phpstorm
+      phpstorm
       libnotify
       mullvad
       mullvad-browser
-      mycli
+      # mycli in v26.11 was failing, add back after https://github.com/NixOS/nixpkgs/issues/600446
       nethack
       nodejs_24
       obsidian
       pavucontrol
       pgadmin4-desktopmode
-      (php82.withExtensions ({
+      (php.withExtensions ({
         enabled,
         all,
       }:
         enabled ++ [all.xdebug]))
-      php82Packages.composer
+      phpPackages.composer
       playerctl
       pnpm
       prismlauncher
@@ -91,8 +91,8 @@
       wiremix
       wl-clipboard
       (wp-cli.override {
-        php = php82;
-        phpIniFile = writeText "php.ini" (builtins.readFile "${php82}/etc/php.ini");
+        php = php;
+        phpIniFile = writeText "php.ini" (builtins.readFile "${php}/etc/php.ini");
       })
     ]
     ++ lib.optionals (osConfig.host.formFactor.type == "laptop") [

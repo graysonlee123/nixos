@@ -30,7 +30,12 @@
     # Colmena skips lib.nixosSystem, which normally sets this. Points
     # NIX_PATH + registry `nixpkgs` at the pinned input (comma needs it).
     flake.source = inputs.nixpkgs;
-    config.allowUnfree = true;
+    config = {
+      allowUnfree = true;
+      # flask-wtf 1.3.0 marked broken (wtforms < 3.3.0) but builds and
+      # works; pgadmin4 needs it. Drop once nixpkgs bumps wtforms.
+      problems.handlers.flask-wtf.broken = "ignore";
+    };
   };
 
   nix = {

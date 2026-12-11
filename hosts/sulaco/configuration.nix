@@ -20,10 +20,10 @@ in {
   virtualisation.oci-containers.backend = "docker";
 
   # Keep 2 weeks so monthly vault prune/check logs survive; ~75MB/day. Later keys override base.
-  services.journald.extraConfig = lib.mkAfter ''
-    SystemMaxUse=2G
-    MaxRetentionSec=2week
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = lib.mkForce "2G";
+    MaxRetentionSec = lib.mkForce "2week;";
+  };
 
   services.gameservers = {
     minecraft.august2026 = {

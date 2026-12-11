@@ -57,11 +57,10 @@ in {
     enable = true;
     mutableSettings = false;
     openFirewall = true;
-    host = "127.0.0.1";
-    port = 3000;
     settings = {
       schema_version = 33;
       http = {
+        address = lib.mkForce "127.0.0.1:3000";
         session_ttl = "720h";
       };
       users = [

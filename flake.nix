@@ -3,15 +3,16 @@
 
   inputs = {
     # https://github.com/NixOS/nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
+    # https://nixos.org/manual/nixos/stable/release-notes
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
     # https://github.com/nix-community/home-manager
-    home-manager.url = "github:nix-community/home-manager?ref=release-26.05";
+    home-manager.url = "github:nix-community/home-manager?ref=release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     # https://github.com/nix-community/stylix
-    stylix.url = "github:nix-community/stylix?ref=release-26.05";
+    stylix.url = "github:nix-community/stylix?ref=release-26.11";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
 
     # https://github.com/graysonlee123/wttrbar

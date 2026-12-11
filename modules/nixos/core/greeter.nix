@@ -1,5 +1,5 @@
 {
-  programs.regreet = {
+  services.displayManager.regreet = {
     enable = true;
     # Default cage mode (extend) spans all outputs as one window, so on
     # multi-monitor hosts the login form straddles the seam. Use one output.
