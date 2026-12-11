@@ -59,6 +59,7 @@
       nethack
       nodejs_24
       obsidian
+      openlogi
       pavucontrol
       pgadmin4-desktopmode
       (php.withExtensions ({
