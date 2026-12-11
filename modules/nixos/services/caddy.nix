@@ -5,6 +5,12 @@
 }: let
   fileserverPath = "/srv/caddy/fileserver";
 in {
+  sops.secrets."services/caddy/cloudflare_access_token" = {};
+
+  sops.templates."caddy.env".content = ''
+    CLOUDFLARE_ACCESS_TOKEN=${config.sops.placeholder."services/caddy/cloudflare_access_token"}
+  '';
+
   services.caddy = {
     enable = true;
     package = pkgs.caddy.withPlugins {

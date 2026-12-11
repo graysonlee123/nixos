@@ -3,12 +3,12 @@
   pkgs,
   ...
 }: let
-  secret = "external/postmark/api_token";
   network = "express-postmark";
 in {
-  sops.secrets.${secret} = {};
+  sops.secrets."external/postmark/api_token" = {};
+
   sops.templates."express-postmark/.env".content = ''
-    POSTMARK_API_TOKEN=${config.sops.placeholder.${secret}}
+    POSTMARK_API_TOKEN=${config.sops.placeholder."external/postmark/api_token"}
     EMAIL_FROM=${config.emails.postmark}
     EMAIL_TO=${config.emails.personal}
   '';

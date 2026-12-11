@@ -1,4 +1,11 @@
 {config, ...}: {
+  sops.secrets."external/postmark/api_token" = {};
+
+  sops.templates."vikunja.env".content = ''
+    VIKUNJA_MAILER_USERNAME=${config.sops.placeholder."external/postmark/api_token"}
+    VIKUNJA_MAILER_PASSWORD=${config.sops.placeholder."external/postmark/api_token"}
+  '';
+
   services.vikunja = {
     enable = true;
     port = 3456;

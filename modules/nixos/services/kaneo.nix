@@ -4,27 +4,6 @@
   ...
 }: let
   port = 5173;
-  sops = {
-    kaneo = {
-      envFile = "kaneo.env";
-      auth = {
-        secret = "services/kaneo/auth/secret";
-      };
-    };
-    postgres = {
-      users = {
-        kaneo = {
-          password = "services/postgres/kaneo/password";
-        };
-      };
-    };
-    github = {
-      oauth = {
-        clientId = "external/github/oauth/kaneo/client_id";
-        clientSecret = "external/github/oauth/kaneo/client_secret";
-      };
-    };
-  };
   postgres = {
     database =
       lib.findFirst (
@@ -39,30 +18,33 @@
     host = config.lan.dockerBridge;
   };
 in {
-  # SMTP secrets: declared in modules/nixos/system/sops.nix
   # Example env file: https://github.com/usekaneo/kaneo/blob/main/.env.sample
   sops.secrets = {
-    ${sops.kaneo.auth.secret} = {};
-    ${sops.postgres.users.kaneo.password} = {};
-    ${sops.github.oauth.clientId} = {};
-    ${sops.github.oauth.clientSecret} = {};
+    "services/kaneo/auth/secret" = {};
+    "services/postgres/kaneo/password" = {};
+    "external/github/oauth/kaneo/client_id" = {};
+    "external/github/oauth/kaneo/client_secret" = {};
+    "external/postmark/streams/outbound/smtp/username" = {};
+    "external/postmark/streams/outbound/smtp/password" = {};
+    "external/postmark/streams/outbound/smtp/host" = {};
+    "external/postmark/streams/outbound/smtp/port" = {};
   };
-  sops.templates.${sops.kaneo.envFile}.content = ''
-    AUTH_SECRET=${config.sops.placeholder.${sops.kaneo.auth.secret}}
+  sops.templates."kaneo.env".content = ''
+    AUTH_SECRET=${config.sops.placeholder."services/kaneo/auth/secret"}
     SMTP_USER=${config.sops.placeholder."external/postmark/streams/outbound/smtp/username"}
     SMTP_PASSWORD=${config.sops.placeholder."external/postmark/streams/outbound/smtp/password"}
     SMTP_HOST=${config.sops.placeholder."external/postmark/streams/outbound/smtp/host"}
     SMTP_PORT=${config.sops.placeholder."external/postmark/streams/outbound/smtp/port"}
-    POSTGRES_PASSWORD=${config.sops.placeholder.${sops.postgres.users.kaneo.password}}
-    GITHUB_OAUTH_CLIENT_ID=${config.sops.placeholder.${sops.github.oauth.clientId}}
-    GITHUB_OAUTH_CLIENT_SECRET=${config.sops.placeholder.${sops.github.oauth.clientSecret}}
+    POSTGRES_PASSWORD=${config.sops.placeholder."services/postgres/kaneo/password"}
+    GITHUB_OAUTH_CLIENT_ID=${config.sops.placeholder."external/github/oauth/kaneo/client_id"}
+    GITHUB_OAUTH_CLIENT_SECRET=${config.sops.placeholder."external/github/oauth/kaneo/client_secret"}
   '';
 
   virtualisation.oci-containers.containers.kaneo = {
     image = "ghcr.io/usekaneo/kaneo:2.22.0@sha256:362139ce143ea5f21c170d2626f654d21991bd48f51340913a54d427b4cfda2c";
     hostname = "kaneo";
     ports = ["127.0.0.1:${toString port}:5173"];
-    environmentFiles = [config.sops.templates.${sops.kaneo.envFile}.path];
+    environmentFiles = [config.sops.templates."kaneo.env".path];
     environment = {
       KANEO_CLIENT_URL = "https://kaneo.${config.domains.lab}";
       POSTGRES_DB = postgres.database;
