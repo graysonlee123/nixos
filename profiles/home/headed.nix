@@ -52,7 +52,6 @@
       jdk25
       phpstorm
       libnotify
-      mullvad
       mullvad-browser
       # mycli in v26.11 was failing, add back after https://github.com/NixOS/nixpkgs/issues/600446
       nethack
