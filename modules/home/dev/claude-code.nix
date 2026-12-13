@@ -36,6 +36,7 @@
           "gopls-lsp@claude-plugins-official" = true;
           "inspry-wp@inspry" = true;
           "inspry-skills@inspry" = true;
+          "claude-hud@claude-hud" = true;
         };
       extraKnownMarketplaces = {
         caveman = {
@@ -49,6 +50,13 @@
           source = {
             source = "directory";
             path = "${config.home.homeDirectory}/repos/inspry/claude-plugins";
+          };
+        };
+        claude-hud = {
+          source = {
+            source = "github";
+            repo = "jarrodwatts/claude-hud";
+            autoUpdate = true;
           };
         };
       };
@@ -124,8 +132,8 @@
       spinnerTipsEnabled = false;
       statusLine = {
         type = "command";
-        # Resolve newest caveman cache dir; hash changes on plugin autoUpdate
-        command = ''bash "$(ls -td ${config.home.homeDirectory}/.claude/plugins/cache/caveman/caveman/*/ | head -1)hooks/caveman-statusline.sh"'';
+        # claude-hud launcher; self-resolves newest plugin version
+        command = ''${pkgs.nodejs}/bin/node "$(ls -td ${config.home.homeDirectory}/.claude/plugins/cache/claude-hud/claude-hud/*/ | head -1)scripts/statusline.mjs"'';
       };
       tui = "fullscreen";
       voice = {
