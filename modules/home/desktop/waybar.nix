@@ -38,7 +38,6 @@ in {
         ];
 
         modules-right = [
-          "custom/mullvad"
           "custom/music"
           "custom/weather"
           "group/tray-group"
@@ -335,7 +334,6 @@ in {
          group pills; hidden (empty) modules take no space. */
       #custom-music,
       #custom-weather,
-      #custom-mullvad,
       #tray-group {
         padding: 0 8px;
         margin: 3px 2px 5px;

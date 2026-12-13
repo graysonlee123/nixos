@@ -12,8 +12,8 @@
   notify = "${pkgs.libnotify}/bin/notify-send -a gsr";
   # Marks a regular recording in progress; gsr doesn't report start itself.
   recordingFlag = "$XDG_RUNTIME_DIR/gsr-recording";
-  # Waybar indicator refresh; mullvad uses 11, mouse battery 12. Only sent
-  # from keybind/save paths, never at login: an RTMIN before waybar installs
+  # Waybar indicator refresh; mouse battery uses 12. Only sent from
+  # keybind/save paths, never at login: an RTMIN before waybar installs
   # its handlers kills it. The 1s poll covers service starts and crashes.
   waybarSignal = 13;
   refreshWaybar = "${pkgs.procps}/bin/pkill -RTMIN+${toString waybarSignal} waybar || true";

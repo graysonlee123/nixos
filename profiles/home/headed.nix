@@ -20,7 +20,6 @@
     ../../modules/home/desktop/hypridle.nix
     ../../modules/home/desktop/imv.nix
     ../../modules/home/desktop/mako.nix
-    ../../modules/home/desktop/mullvad-waybar.nix
     ../../modules/home/desktop/screenshots.nix
     ../../modules/home/desktop/swaylock.nix
     ../../modules/home/desktop/thunar.nix
