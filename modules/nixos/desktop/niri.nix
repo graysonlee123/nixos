@@ -512,23 +512,14 @@ in {
       #   "Mod+X" = _: { props...; content...; }  ->  Mod+X repeat=false { ... }
       binds = {
         "Mod+Shift+Slash".show-hotkey-overlay = _: {};
-        "Mod+Return" = _: {
-          props.hotkey-overlay-title = "Open a Terminal: ghostty";
-          content.spawn = ["ghostty" "+new-window"];
-        };
-        "Mod+Tab" = _: {
-          props.hotkey-overlay-title = "Toggle Vicinae";
-          content.spawn = ["vicinae" "toggle"];
-        };
         "Mod+Shift+Tab" = _: {
           props.repeat = false;
           content.toggle-overview = _: {};
         };
-        "Mod+B".spawn = "chromium";
-        "Mod+C".spawn = "code";
-        "Mod+Backslash".spawn = "thunar";
-        "Mod+O".spawn = "obsidian";
-
+        "Mod+Shift+Q" = _: {
+          props.repeat = false;
+          content.close-window = _: {};
+        };
         "XF86AudioLowerVolume" = _: {
           props.allow-when-locked = true;
           content.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- -l 1.0";
@@ -549,13 +540,6 @@ in {
           props.allow-when-locked = true;
           content.spawn-sh = "brightnessctl set 5%-";
         };
-
-        "Mod+Shift+Q" = _: {
-          props.repeat = false;
-          content.close-window = _: {};
-        };
-
-        "Mod+N".spawn-sh = "makoctl dismiss --all";
 
         "Mod+W".focus-window-up = _: {};
         "Mod+A".focus-column-left = _: {};
@@ -627,20 +611,60 @@ in {
 
         "Mod+Z".toggle-column-tabbed-display = _: {};
 
+        # Quick apps
+        "Mod+B".spawn = "chromium";
+        "Mod+C".spawn = "code";
+        "Mod+Backslash".spawn = "thunar";
+        "Mod+O".spawn = "obsidian";
+
+        # Terminal
+        "Mod+Return" = _: {
+          props.hotkey-overlay-title = "Open Terminal (ghostty)";
+          content.spawn = ["ghostty" "+new-window"];
+        };
+
+        # Notifications
+        "Mod+N".spawn-sh = "makoctl dismiss --all";
+
         # gpu-screen-recorder (modules/home/apps/gpu-screen-recorder.nix).
-        "Mod+X".spawn = "gsr-save";
-        "Mod+Shift+X".spawn = "gsr-record";
-        "Mod+Ctrl+X".spawn = "gsr-toggle";
+        "Mod+X" = _: {
+          props.hotkey-overlay-title = "gsr: Save";
+          content.spawn = ["gsr-save"];
+        };
+        "Mod+Shift+X" = _: {
+          props.hotkey-overlay-title = "gsr: Record";
+          content.spawn = ["gsr-record"];
+        };
+        "Mod+Ctrl+X" = _: {
+          props.hotkey-overlay-title = "gsr: Toggle";
+          content.spawn = ["gsr-toggle"];
+        };
 
         # Region select, then annotate in satty (modules/home/desktop/screenshots.nix).
         "Print".spawn-sh = "${pkgs.grim}/bin/grim -g \"$(${pkgs.slurp}/bin/slurp -b '#00000099' -c '#00ff41')\" - | ${pkgs.satty}/bin/satty --filename -";
 
-        "Mod+Grave".spawn = "swaylock";
+        "Mod+Grave" = _: {
+          props.hotkey-overlay-title = "Vicinae: Open Clipboard History";
+          content.spawn = ["swaylock"];
+        };
 
         # Vicinae commands
-        "Mod+V".spawn-sh = "vicinae cmd launch clipboard:history";
-        "Mod+G".spawn-sh = "vicinae cmd launch notes:create";
-        "Mod+U".spawn-sh = "vicinae cmd launch ai:quick";
+        "Mod+Tab" = _: {
+          props.hotkey-overlay-title = "Vicinae: Toggle";
+          content.spawn = ["vicinae" "toggle"];
+        };
+        "Mod+V" = _: {
+          props.hotkey-overlay-title = "Vicinae: Open Clipboard History";
+          content.spawn = ["vicinae" "cmd" "launch" "clipboard:history"];
+        };
+        "Mod+G" = _: {
+          props.hotkey-overlay-title = "Vicinae: Create Note";
+          content.spawn = ["vicinae" "cmd" "launch" "notes:create"];
+        };
+        "Mod+U" = _: {
+          props.hotkey-overlay-title = "Vicinae: Quick AI Chat";
+          content.spawn = ["vicinae" "cmd" "launch" "ai:quick"];
+        };
 
         "Mod+Escape" = _: {
           props.allow-inhibiting = false;
