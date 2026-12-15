@@ -665,6 +665,10 @@ in {
           props.hotkey-overlay-title = "Vicinae: Quick AI Chat";
           content.spawn = ["vicinae" "cmd" "launch" "ai:quick"];
         };
+        "Mod+T" = _: {
+          props.hotkey-overlay-title = "Vicinae: Dictate";
+          content.spawn = ["vicinae" "cmd" "launch" "dictation:dictate"];
+        };
 
         "Mod+Escape" = _: {
           props.allow-inhibiting = false;
