@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }: let
@@ -25,7 +26,7 @@ in {
     virtualHosts = {
       "adguardhome.${config.domains.lab}" = {
         extraConfig = ''
-          reverse_proxy localhost:${toString config.services.adguardhome.port}
+          reverse_proxy localhost:${builtins.elemAt (lib.splitString ":" config.services.adguardhome.settings.http.address) 1}
         '';
       };
       "files.${config.domains.root}" = {
