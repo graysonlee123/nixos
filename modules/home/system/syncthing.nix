@@ -27,11 +27,17 @@ in {
     };
   };
 
-  systemd.user.tmpfiles.rules =
+  # The .keep file stops tools that prune empty dirs from deleting the marker.
+  # Claude Code's daily retention cleanup removes empty dirs under ~/.claude/projects.
+  systemd.user.tmpfiles.rules = lib.concatLists (
     lib.mapAttrsToList (
-      _: value: "d ${value.path}/.stfolder 0755"
+      _: value: [
+        "d ${value.path}/.stfolder 0755"
+        "f ${value.path}/.stfolder/.keep 0644"
+      ]
     )
-    folders;
+    folders
+  );
 
   # Syncthing refuses to follow a symlinked .stignore (rooted FS reports
   # ELOOP), so write real files instead of home.file symlinks.
