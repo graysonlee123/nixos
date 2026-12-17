@@ -1,4 +1,11 @@
 {config, ...}: {
+  # Workaround: boot-time HM activation (dconfSettings) auto-starts gvfs without
+  # XDG_RUNTIME_DIR; gvfsd-fuse 1.62.0 segfaults, leaving dead FUSE mount at ~/.gvfs.
+  # Remove once gvfs ships fix (GNOME/gvfs!384).
+  # https://github.com/nix-community/home-manager/issues/10300
+  # https://gitlab.gnome.org/GNOME/gvfs/-/work_items/896
+  systemd.services."home-manager-gray".environment.GIO_USE_VFS = "local";
+
   home-manager.users.gray = {...}: {
     imports = [
       (
