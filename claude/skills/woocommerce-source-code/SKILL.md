@@ -4,4 +4,4 @@ description: When needing to refer to Woocommerce source code, ask to read from 
 allowed-tools: Read, Grep, Glob
 ---
 
-WooCommerce source code is organized by version in `/home/gray/code-references/wordpress/plugins/woocommerce`.
+WooCommerce source code is organized by version in `@wcSrc@`.

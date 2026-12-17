@@ -4,4 +4,4 @@ description: When needing to refer to WordPress source code, ask to read from th
 allowed-tools: Read, Grep, Glob
 ---
 
-WordPress source code is organized by version in `/home/gray/code-references/wordpress/core`.
+WordPress source code is organized by version in `@wpSrc@`.

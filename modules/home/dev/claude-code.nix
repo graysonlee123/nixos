@@ -5,7 +5,31 @@
   pkgs-unstable,
   lib,
   ...
-}: {
+}: let
+  skillsDir = ../../../claude/skills;
+  home = config.home.homeDirectory;
+  wpSrc = config.wordpressSource;
+
+  # Fill @var@ placeholders in a SKILL.md. Source paths come from the
+  # wordpressSource option (not home.file) to avoid infinite recursion.
+  templateSkill = name: vars:
+    lib.replaceStrings
+    (map (v: "@${v}@") (lib.attrNames vars))
+    (lib.attrValues vars)
+    (builtins.readFile (skillsDir + "/${name}/SKILL.md"));
+
+  skills = {
+    minecraft = skillsDir + "/minecraft";
+    wp-discovery = skillsDir + "/wp-discovery";
+    inspry-estimate = skillsDir + "/inspry-estimate";
+    wordpress-source-code = templateSkill "wordpress-source-code" {
+      wpSrc = "${home}/${wpSrc.wordpressDir}";
+    };
+    woocommerce-source-code = templateSkill "woocommerce-source-code" {
+      wcSrc = "${home}/${wpSrc.woocommerceDir}";
+    };
+  };
+in {
   programs.claude-code = {
     enable = true;
     # Wrapper prefixes LD_LIBRARY_PATH with alsa-lib, which leaks to child
@@ -184,21 +208,18 @@
           };
         }
       );
-    skills = lib.optionalAttrs (osConfig.host.formFactor.type != "server") {
-      minecraft = ../../../claude/skills/minecraft;
-      wordpress-source-code = ../../../claude/skills/wordpress-source-code;
-      woocommerce-source-code = ../../../claude/skills/woocommerce-source-code;
-      wp-discovery = ../../../claude/skills/wp-discovery;
-      inspry-estimate = ../../../claude/skills/inspry-estimate;
-      archify = let
-        archiySrc = pkgs.fetchFromGitHub {
-          owner = "tt-a1i";
-          repo = "archify";
-          rev = "9045d28304f325409b5170198633bb653fc203b9"; # Tag v3.3.5
-          sha256 = "sha256-rJXjW2LITWJIToZsDeKgWZUXdbKPsLjlPyCbOYSjhuo=";
-        };
-      in "${archiySrc}/archify"; # Don't pull in SKILLS.md solo; the skill requires other files/folders.
-    };
+    skills =
+      (lib.optionalAttrs (osConfig.host.formFactor.type != "server") skills)
+      // {
+        archify = let
+          archiySrc = pkgs.fetchFromGitHub {
+            owner = "tt-a1i";
+            repo = "archify";
+            rev = "9045d28304f325409b5170198633bb653fc203b9"; # Tag v3.3.5
+            sha256 = "sha256-rJXjW2LITWJIToZsDeKgWZUXdbKPsLjlPyCbOYSjhuo=";
+          };
+        in "${archiySrc}/archify"; # Don't pull in SKILLS.md solo; the skill requires other files/folders.
+      };
   };
 
   services.mako.settings = {
