@@ -13,6 +13,7 @@
     ../modules/nixos/core/journald.nix
     ../modules/nixos/core/lan.nix
     ../modules/nixos/core/localization.nix
+    ../modules/nixos/core/overlays.nix
     ../modules/nixos/core/sudo.nix
     ../modules/nixos/core/user.nix
     ../modules/nixos/core/zsh.nix
