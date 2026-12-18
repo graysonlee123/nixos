@@ -75,6 +75,7 @@
       r2modman
       scc
       serie
+      signal-desktop
       slurp
       teamspeak6-client
       (tidal-hifi.overrideAttrs (old: {
