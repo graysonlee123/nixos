@@ -9,7 +9,7 @@ This repository contains my declarative NixOS system configuration, including:
 - **Window Manager**: niri (scrollable-tiling Wayland compositor)
 - **Terminal**: Ghostty with Agave Nerd Font
 - **Shell**: Zsh with Starship prompt
-- **Display Manager**: greetd with ReGreet
+- **Display Manager**: greetd with Noctalia Greeter
 - **Development**: Docker, Git, Go, Node.js, various IDEs
 
 ## Repository Structure
