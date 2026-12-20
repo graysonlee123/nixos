@@ -46,6 +46,10 @@
     "text/x-shellscript" = "code.desktop";
     "application/json" = "code.desktop";
     "application/xml" = "code.desktop";
+
+    # Archives
+    "application/zip" = "org.gnome.FileRoller.desktop";
+    "application/x-compressed-tar" = "org.gnome.FileRoller.desktop";
   };
 
   xdg.userDirs = {
