@@ -31,5 +31,6 @@
     gnome-2048
     kdePackages.kbreakout
     domino-chain
+    picard
   ];
 }
