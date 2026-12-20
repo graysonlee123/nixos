@@ -269,6 +269,7 @@ in {
       nixExtension
       inputs.vicinae-extensions.packages.x86_64-linux.niri-monitors
       inputs.vicinae-extensions.packages.x86_64-linux.protondb-search
+      inputs.vicinae-extensions.packages.x86_64-linux.game-launcher
       (mkExtension {
         name = "gtoolbox";
         version = "0";
