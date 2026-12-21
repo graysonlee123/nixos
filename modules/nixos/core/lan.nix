@@ -29,6 +29,14 @@
             description = "Docker bridge subnet.";
             type = lib.types.str;
           };
+          dockerMediaCMSBridge = lib.mkOption {
+            description = "Docker bridge gateway IP for MediaCMS. Containers reach host services (Postgres) here.";
+            type = lib.types.str;
+          };
+          dockerMediaCMSSubnet = lib.mkOption {
+            description = "Docker bridge subnet for MediaCMS.";
+            type = lib.types.str;
+          };
           dns = lib.mkOption {
             description = "Default nameservers. Hosts can override them (AdGuard sets 127.0.0.1).";
             type = lib.types.listOf lib.types.str;

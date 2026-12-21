@@ -1,45 +1,46 @@
 ## Port Map
 
-| Port  | Protocol | Service                   | Bind Address            | Firewall Open   | Notes                                        |
-| ----- | -------- | ------------------------- | ----------------------- | --------------- | -------------------------------------------- |
-| 22    | TCP      | SSH                       | 0.0.0.0                 | LAN + Tailscale |                                              |
-| 53    | TCP/UDP  | AdGuard Home (DNS)        | 127.0.0.1, 192.168.86.2 | enp2s0          | LAN DNS                                      |
-| 67    | TCP/UDP  | AdGuard Home (DHCP)       | 127.0.0.1, 192.168.86.2 | enp2s0          | LAN DHCP                                     |
-| 68    | TCP/UDP  | AdGuard Home (DHCP)       | 127.0.0.1, 192.168.86.2 | enp2s0          | LAN DHCP                                     |
-| 80    | TCP      | Caddy (HTTP)              | \*                      | Yes             | Redirect to HTTPS                            |
-| 443   | TCP/UDP  | Caddy (HTTPS)             | \*                      | Yes             | Reverse proxy                                |
-| 1224  | TCP      | Express Postmark          | 127.0.0.1               | No              |                                              |
-| 2456-2457 | UDP  | Valheim (vikings)         | 0.0.0.0                 | Yes             | Game + query; WAN (router forward)           |
-| 2458-2459 | UDP  | Valheim (nora)            | 0.0.0.0                 | Yes             | Game + query; LAN only                       |
-| 2460-2461 | UDP  | Valheim (gnorts)          | 0.0.0.0                 | Yes             | Game + query; LAN only                       |
-| 3000  | TCP      | AdGuard Home (Web)        | 127.0.0.1               | No              | Behind Caddy                                 |
-| 3001  | TCP      | Uptime Kuma               | 127.0.0.1               | No              | Behind Caddy                                 |
-| 3456  | TCP      | Vikunja                   | \*                      | No              | Firewall blocks                              |
-| 4369  | TCP      | EPMD (Erlang)             | 0.0.0.0                 | No              | From Pinchflat runtime                       |
-| 5000  | TCP      | Kavita                    | 127.0.0.1               | No              | Behind Caddy (container)                     |
-| 5050  | TCP      | pgAdmin 4                 | \*                      | No              | Behind Caddy                                 |
-| 5173  | TCP      | Kaneo                     | 127.0.0.1               | No              | Behind Caddy (container)                     |
-| 5232  | TCP      | Radicale (CalDAV/CardDAV) | 0.0.0.0                 | No              | Behind Caddy                                 |
-| 5432  | TCP      | PostgreSQL                | 127.0.0.1, 172.17.0.1   | docker0 only    | Peer auth (host), password auth (containers) |
-| 7359  | UDP      | Jellyfin (Discovery)      | 0.0.0.0                 | No              | DLNA/client discovery                        |
-| 7777  | TCP      | Terraria                  | 0.0.0.0                 | Yes             | Game server                                  |
-| 8081  | TCP      | MeTube                    | 127.0.0.1               | No              | Behind Caddy (container)                     |
-| 8096  | TCP      | Jellyfin                  | 127.0.0.1               | No              | Behind Caddy, bound in-app                   |
-| 8100  | TCP      | Attic (atticd)            | 127.0.0.1               | No              | Behind Caddy                                 |
-| 8384  | TCP      | Syncthing GUI             | 127.0.0.1               | No              | Behind Caddy                                 |
-| 8945  | TCP      | Pinchflat                 | 0.0.0.0                 | No              | Firewall blocks, no bind option              |
-| 9090  | TCP      | Linkding                  | 127.0.0.1               | No              | Docker port mapping                          |
-| 9987  | UDP      | TeamSpeak (Voice)         | 0.0.0.0                 | Yes             |                                              |
-| 10011 | TCP      | TeamSpeak (ServerQuery)   | 0.0.0.0                 | Yes             |                                              |
-| 10022 | TCP      | TeamSpeak (SSH Query)     | 0.0.0.0                 | Yes             |                                              |
-| 10080 | TCP      | TeamSpeak (WebQuery)      | 0.0.0.0                 | Yes             |                                              |
-| 21027 | UDP      | Syncthing Discovery       | 0.0.0.0                 | Yes             |                                              |
-| 22000 | TCP/UDP  | Syncthing Transfer        | \*                      | Yes             |                                              |
-| 25565 | TCP      | Minecraft                 | 0.0.0.0                 | Yes             | Game server                                  |
-| 30033 | TCP      | TeamSpeak (File Transfer) | 0.0.0.0                 | Yes             |                                              |
-| 37537 | TCP      | Pinchflat (Erlang VM)     | 0.0.0.0                 | No              | BEAM distribution, firewall blocks           |
-| 41641 | UDP/TCP  | Tailscale                 | 0.0.0.0                 | N/A             | WireGuard tunnel                             |
-| 41739 | TCP      | Tailscale                 | 100.93.40.89            | N/A             | Tailscale service listener                   |
+| Port      | Protocol | Service                   | Bind Address                      | Firewall Open            | Notes                                        |
+| --------- | -------- | ------------------------- | --------------------------------- | ------------------------ | -------------------------------------------- |
+| 22        | TCP      | SSH                       | 0.0.0.0                           | LAN + Tailscale          |                                              |
+| 53        | TCP/UDP  | AdGuard Home (DNS)        | 127.0.0.1, 192.168.86.2           | enp2s0                   | LAN DNS                                      |
+| 67        | TCP/UDP  | AdGuard Home (DHCP)       | 127.0.0.1, 192.168.86.2           | enp2s0                   | LAN DHCP                                     |
+| 68        | TCP/UDP  | AdGuard Home (DHCP)       | 127.0.0.1, 192.168.86.2           | enp2s0                   | LAN DHCP                                     |
+| 80        | TCP      | Caddy (HTTP)              | \*                                | Yes                      | Redirect to HTTPS                            |
+| 443       | TCP/UDP  | Caddy (HTTPS)             | \*                                | Yes                      | Reverse proxy                                |
+| 1224      | TCP      | Express Postmark          | 127.0.0.1                         | No                       |                                              |
+| 2456-2457 | UDP      | Valheim (vikings)         | 0.0.0.0                           | Yes                      | Game + query; WAN (router forward)           |
+| 2458-2459 | UDP      | Valheim (nora)            | 0.0.0.0                           | Yes                      | Game + query; LAN only                       |
+| 2460-2461 | UDP      | Valheim (gnorts)          | 0.0.0.0                           | Yes                      | Game + query; LAN only                       |
+| 3000      | TCP      | AdGuard Home (Web)        | 127.0.0.1                         | No                       | Behind Caddy                                 |
+| 3001      | TCP      | Uptime Kuma               | 127.0.0.1                         | No                       | Behind Caddy                                 |
+| 3456      | TCP      | Vikunja                   | \*                                | No                       | Firewall blocks                              |
+| 4369      | TCP      | EPMD (Erlang)             | 0.0.0.0                           | No                       | From Pinchflat runtime                       |
+| 5000      | TCP      | Kavita                    | 127.0.0.1                         | No                       | Behind Caddy (container)                     |
+| 5050      | TCP      | pgAdmin 4                 | \*                                | No                       | Behind Caddy                                 |
+| 5173      | TCP      | Kaneo                     | 127.0.0.1                         | No                       | Behind Caddy (container)                     |
+| 5232      | TCP      | Radicale (CalDAV/CardDAV) | 0.0.0.0                           | No                       | Behind Caddy                                 |
+| 5432      | TCP      | PostgreSQL                | 127.0.0.1, 172.17.0.1, 172.19.0.1 | docker0, docker-mediacms | Peer auth (host), password auth (containers) |
+| 7359      | UDP      | Jellyfin (Discovery)      | 0.0.0.0                           | No                       | DLNA/client discovery                        |
+| 7766      | TCP      | MediaCMS                  | 127.0.0.1                         | No                       | Behind Cloudflare Tunnel (container)         |
+| 7777      | TCP      | Terraria                  | 0.0.0.0                           | Yes                      | Game server                                  |
+| 8081      | TCP      | MeTube                    | 127.0.0.1                         | No                       | Behind Caddy (container)                     |
+| 8096      | TCP      | Jellyfin                  | 127.0.0.1                         | No                       | Behind Caddy, bound in-app                   |
+| 8100      | TCP      | Attic (atticd)            | 127.0.0.1                         | No                       | Behind Caddy                                 |
+| 8384      | TCP      | Syncthing GUI             | 127.0.0.1                         | No                       | Behind Caddy                                 |
+| 8945      | TCP      | Pinchflat                 | 0.0.0.0                           | No                       | Firewall blocks, no bind option              |
+| 9090      | TCP      | Linkding                  | 127.0.0.1                         | No                       | Docker port mapping                          |
+| 9987      | UDP      | TeamSpeak (Voice)         | 0.0.0.0                           | Yes                      |                                              |
+| 10011     | TCP      | TeamSpeak (ServerQuery)   | 0.0.0.0                           | Yes                      |                                              |
+| 10022     | TCP      | TeamSpeak (SSH Query)     | 0.0.0.0                           | Yes                      |                                              |
+| 10080     | TCP      | TeamSpeak (WebQuery)      | 0.0.0.0                           | Yes                      |                                              |
+| 21027     | UDP      | Syncthing Discovery       | 0.0.0.0                           | Yes                      |                                              |
+| 22000     | TCP/UDP  | Syncthing Transfer        | \*                                | Yes                      |                                              |
+| 25565     | TCP      | Minecraft                 | 0.0.0.0                           | Yes                      | Game server                                  |
+| 30033     | TCP      | TeamSpeak (File Transfer) | 0.0.0.0                           | Yes                      |                                              |
+| 37537     | TCP      | Pinchflat (Erlang VM)     | 0.0.0.0                           | No                       | BEAM distribution, firewall blocks           |
+| 41641     | UDP/TCP  | Tailscale                 | 0.0.0.0                           | N/A                      | WireGuard tunnel                             |
+| 41739     | TCP      | Tailscale                 | 100.93.40.89                      | N/A                      | Tailscale service listener                   |
 
 `sudo iptables -L nixos-fw -n` to verify firewall state.
 
@@ -153,3 +154,30 @@ Jellyfin runs a user who is in the `pinchflat` (defualt name) group, so it can a
 ### Jellyfin + Music
 
 Todo
+
+## MediaCMS
+
+Runs as a set of containers on its own Docker network `mediacms` (bridge `docker-mediacms`, subnet `172.19.0.0/16`): `mediacms-web`, `mediacms-celerybeat`, `mediacms-celeryworker`, `mediacms-redis`, and a one-shot `mediacms-migrations`. Served publicly at `clips.graysn.com` through Cloudflare Tunnel, not Caddy. Web binds `127.0.0.1:7766`.
+
+- Media at `/srv/mediacms/media`, logs at `/srv/mediacms/logs`; backed up by vault as `/mediacms`
+- Database `mediacms` in host PostgreSQL, reached at `172.19.0.1` (scram-sha-256, scoped to the `mediacms` subnet)
+- `local_settings.py` is rendered by `sops.templates` and mounted read-only; edit it in `modules/nixos/services/mediacms.nix`, not on disk
+- `SECRET_KEY` comes from sops and is shared by all containers, so sessions survive restarts
+- Email goes through Postmark, sharing Kaneo's SMTP secrets
+- Registration is off; create users from the admin panel
+
+Set the DB user's password once after first deploy (see "Container-to-host networking"), matching `services/postgres/mediacms/password`. If the `docker-mediacms` bridge was created after PostgreSQL started, restart PostgreSQL so it binds `172.19.0.1`:
+
+```shell
+sudo systemctl restart postgresql
+```
+
+### Cloudflare Tunnel
+
+Tunnel `graysn.com-sulaco` is defined in `modules/nixos/network/cloudflared.nix`. Credentials live in sops and are rendered to JSON with `sops.templates`. Unmatched hosts return 404.
+
+To expose a new hostname, add it under `ingress` and create a DNS record:
+
+```
+CNAME <subdomain>.graysn.com <tunnel-id>.cfargotunnel.com
+```

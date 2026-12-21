@@ -8,16 +8,19 @@
     enable = true;
     package = pkgs.postgresql_17;
     settings = {
-      listen_addresses = lib.mkForce "localhost,${config.lan.dockerBridge}";
+      listen_addresses = lib.mkForce "localhost,${config.lan.dockerBridge},${config.lan.dockerMediaCMSBridge}";
     };
     authentication = lib.mkAfter ''
-      host all all ${config.lan.dockerSubnet} md5
+      host kaneo    kaneo    ${config.lan.dockerSubnet}         scram-sha-256
+      host mediacms mediacms ${config.lan.dockerMediaCMSSubnet} scram-sha-256
     '';
+    # TODO: Move into corresponding modules
     ensureDatabases = [
       "vikunja"
       "linkding"
       "kaneo"
     ];
+    # TODO: Move into corresponding modules
     ensureUsers = [
       {
         name = "vikunja";
@@ -43,6 +46,9 @@
       "docker.service"
       "network-online.target"
     ];
-    wants = ["network-online.target"];
+    wants = [
+      "docker.service"
+      "network-online.target"
+    ];
   };
 }

@@ -1,6 +1,7 @@
 {
   imports = [
     ./base.nix
+    ../modules/nixos/network/cloudflared.nix
     ../modules/nixos/core/deploy-target.nix
     ../modules/nixos/services/adguardhome.nix
     ../modules/nixos/services/attic.nix
@@ -11,6 +12,7 @@
     ../modules/nixos/services/kaneo.nix
     ../modules/nixos/services/kavita.nix
     ../modules/nixos/services/linkding.nix
+    ../modules/nixos/services/mediacms.nix
     ../modules/nixos/services/metube.nix
     ../modules/nixos/services/pgadmin.nix
     ../modules/nixos/services/pinchflat.nix
