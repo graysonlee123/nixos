@@ -22,6 +22,7 @@
     minecraft = skillsDir + "/minecraft";
     wp-discovery = skillsDir + "/wp-discovery";
     inspry-estimate = skillsDir + "/inspry-estimate";
+    inspry-reply = skillsDir + "/inspry-reply";
     wordpress-source-code = templateSkill "wordpress-source-code" {
       wpSrc = "${home}/${wpSrc.wordpressDir}";
     };
