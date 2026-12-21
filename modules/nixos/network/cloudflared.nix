@@ -37,7 +37,7 @@
     #
     # Set DNS records:
     # CNAME <subdomain>.graysn.com <tunnel-id>.cfargotunnel.com
-    tunnels."graysn.com-sulaco" = let
+    tunnels."${config.domains.personal}-sulaco" = let
       matches = lib.filter (m: m != null) (map (builtins.match "(.*:)?([0-9]{2,5}):[0-9]{2,5}") config.virtualisation.oci-containers.containers.mediacms-web.ports);
       port =
         if matches == []
@@ -47,7 +47,7 @@
       certificateFile = config.sops.secrets."services/cloudflared/certificate".path;
       credentialsFile = config.sops.templates."cloudflared/credentials".path;
       default = "http_status:404";
-      ingress."clips.graysn.com" = "http://localhost:${port}";
+      ingress."clips.${config.domains.personal}" = "http://localhost:${port}";
       originRequest.connectTimeout = "60s";
     };
   };

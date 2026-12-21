@@ -49,8 +49,8 @@ in {
     NUMBER_OF_MEDIA_USER_CAN_UPLOAD = 9999
     INCLUDE_LISTING_NUMBERS = True
 
-    DEFAULT_FROM_EMAIL = "postmark@graysn.com"
-    SERVER_EMAIL = "postmark@graysn.com"
+    DEFAULT_FROM_EMAIL = "${config.emails.postmark}"
+    SERVER_EMAIL = "${config.emails.postmark}"
     EMAIL_HOST = "${config.sops.placeholder."external/postmark/streams/outbound/smtp/host"}"
     EMAIL_PORT = ${config.sops.placeholder."external/postmark/streams/outbound/smtp/port"}
     EMAIL_HOST_USER = "${config.sops.placeholder."external/postmark/streams/outbound/smtp/username"}"
@@ -60,7 +60,7 @@ in {
     EMAIL_TIMEOUT = 10
     ADMIN_EMAIL_LIST = ["${config.sops.placeholder."services/mediacms/adminEmail"}"]
 
-    FRONTEND_HOST = "https://${config.domains.personal}"
+    FRONTEND_HOST = "https://clip.${config.domains.personal}"
     PORTAL_NAME = "Grayson's MediaCMS Instance"
     REDIS_LOCATION = "${sharedEnv.REDIS_LOCATION}"
 
