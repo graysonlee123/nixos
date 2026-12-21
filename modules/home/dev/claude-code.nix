@@ -53,7 +53,7 @@ in {
       emojiCompletionEnabled = false;
       enabledPlugins =
         {
-          # Format: plugin@marketplace
+          # Format: `plugin@marketplace`, as defined in each marketplace's `.claude-plugin/marketplace.json`.
           "caveman@caveman" = true;
         }
         // lib.optionalAttrs (osConfig.host.formFactor.type != "server") {
@@ -61,6 +61,7 @@ in {
           "inspry-wp@inspry" = true;
           "inspry-skills@inspry" = true;
           "claude-hud@claude-hud" = true;
+          "ramtrading@inspry-ramtrading" = false;
         };
       extraKnownMarketplaces = {
         caveman = {
@@ -80,6 +81,13 @@ in {
           source = {
             source = "github";
             repo = "jarrodwatts/claude-hud";
+            autoUpdate = true;
+          };
+        };
+        inspry-ramtrading = {
+          source = {
+            source = "git";
+            url = "git@inspry.github.com:inspry/ramtrading-skills.git";
             autoUpdate = true;
           };
         };
