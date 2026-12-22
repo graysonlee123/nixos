@@ -20,6 +20,7 @@
 | 5050      | TCP      | pgAdmin 4                 | \*                                | No                       | Behind Caddy                                 |
 | 5173      | TCP      | Kaneo                     | 127.0.0.1                         | No                       | Behind Caddy (container)                     |
 | 5232      | TCP      | Radicale (CalDAV/CardDAV) | 0.0.0.0                           | No                       | Behind Caddy                                 |
+| 5233      | TCP      | Radicale public feed      | 127.0.0.1                         | No                       | Caddy, behind Cloudflare Tunnel              |
 | 5432      | TCP      | PostgreSQL                | 127.0.0.1, 172.17.0.1, 172.19.0.1 | docker0, docker-mediacms | Peer auth (host), password auth (containers) |
 | 7359      | UDP      | Jellyfin (Discovery)      | 0.0.0.0                           | No                       | DLNA/client discovery                        |
 | 7766      | TCP      | MediaCMS                  | 127.0.0.1                         | No                       | Behind Cloudflare Tunnel (container)         |
@@ -176,8 +177,19 @@ sudo systemctl restart postgresql
 
 Tunnel `graysn.com-sulaco` is defined in `modules/nixos/network/cloudflared.nix`. Credentials live in sops and are rendered to JSON with `sops.templates`. Unmatched hosts return 404.
 
-To expose a new hostname, add it under `ingress` and create a DNS record:
+Hostnames on the tunnel:
+
+- `clips.graysn.com`: MediaCMS (`127.0.0.1:7766`)
+- `cal.graysn.com`: public calendar feeds, through Caddy on `127.0.0.1:5233` (ingress declared in `modules/nixos/services/radicale.nix`; see [calendars-contacts.md](calendars-contacts.md#public-calendar-feed))
+
+The tunnel is locally managed: ingress rules come from Nix, not the Cloudflare dashboard, so DNS records are not created automatically. To expose a new hostname, add it under `ingress` and create a DNS record:
 
 ```
 CNAME <subdomain>.graysn.com <tunnel-id>.cfargotunnel.com
+```
+
+Or create it from Sulaco:
+
+```shell
+sudo , cloudflared tunnel route dns graysn.com-sulaco <subdomain>.graysn.com
 ```

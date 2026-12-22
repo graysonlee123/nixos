@@ -26,4 +26,10 @@
     type = "calendar";
     color = "E95678";
   };
+  # Read-only feed at https://cal.graysn.com/public.ics
+  Public = {
+    type = "calendar";
+    color = "B877DB";
+    public = true;
+  };
 }

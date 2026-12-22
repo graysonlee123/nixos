@@ -61,6 +61,7 @@ in {
     lib.mapAttrs (_: value: {
       color = value.color;
       type = value.type;
+      public = value.public or false;
     })
     radicaleCollections
   );

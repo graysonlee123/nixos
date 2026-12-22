@@ -10,6 +10,7 @@
     ../../modules/home/apps/dolphin-emu.nix
     ../../modules/home/apps/gpu-screen-recorder.nix
     ../../modules/home/apps/mangohud.nix
+    ../../modules/home/apps/thunderbird.nix
     ../../modules/home/apps/vesktop.nix
     ../../modules/home/cli/lftp.nix
     ../../modules/home/cli/radioboat.nix
