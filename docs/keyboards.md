@@ -30,14 +30,18 @@ If Via connects but logs `Fetching v2 definition failed`, permissions are fine: 
 
 ### ADESS0 Smurve80
 
-Not in the-via/keyboards (checked 2026-12). Definition file: `smurve80_via_6.25u_20260522.JSON`, from the vendor's [Google Drive folder](https://drive.google.com/drive/folders/1t1XLIucRfn5DrzVH_Zt9ZV4r4R3YEpZg), linked from the [product page](https://playkeyboard.store/collections/feature-on-homepage/products/smurve80-fully-assembled).
+Not in the-via/keyboards (checked 2026-12). Definition file: `smurve80_via_6.25u_20260522.JSON` (vendored as `data/via/smurve80.json`), from the vendor's [Google Drive folder](https://drive.google.com/drive/folders/1t1XLIucRfn5DrzVH_Zt9ZV4r4R3YEpZg), linked from the [product page](https://playkeyboard.store/collections/feature-on-homepage/products/smurve80-fully-assembled).
 
 1. Open https://usevia.app/
 2. **Settings** → **Show Design tab** → enable
-3. **Design** tab → **Load Draft Definition** → **Load** → select the JSON file
+3. **Design** tab → **Load Draft Definition** → **Load** → select `~/.local/share/via/smurve80.json`
 4. **Configure** tab → **Authorize device** → **Smurve80**
 
-Via stores the loaded definition in browser site data; repeat step 3 after clearing site data or on a new browser profile.
+Via stores the loaded definition in browser site data; repeat step 3 after clearing site data or on a new browser profile. The browser storage can't be seeded from Nix, so the JSON itself is what's declarative.
+
+### Vendored definitions
+
+JSON files in `data/via/` are linked into `~/.local/share/via/` on headed hosts by `modules/home/apps/via.nix`. To add one, drop the vendor's file into `data/via/` and rebuild.
 
 ## Galaxy70
 

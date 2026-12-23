@@ -12,6 +12,7 @@
     ../../modules/home/apps/mangohud.nix
     ../../modules/home/apps/thunderbird.nix
     ../../modules/home/apps/vesktop.nix
+    ../../modules/home/apps/via.nix
     ../../modules/home/cli/lftp.nix
     ../../modules/home/cli/radioboat.nix
     ../../modules/home/desktop/batsignal.nix
