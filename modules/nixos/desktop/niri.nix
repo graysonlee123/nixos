@@ -624,7 +624,13 @@ in {
         };
 
         # Notifications
-        "Mod+N".spawn-sh = "makoctl dismiss --all";
+        "Mod+N" = _: {
+          props.cooldown-ms = 75;
+          content.spawn-sh = "makoctl dismiss";
+        };
+        "Mod+Shift+N" = _: {
+          content.spawn-sh = "makoctl dismiss --all";
+        };
 
         # gpu-screen-recorder (modules/home/apps/gpu-screen-recorder.nix).
         "Mod+X" = _: {
