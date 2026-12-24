@@ -19,15 +19,9 @@
     ../../modules/home/desktop/cursor.nix
     ../../modules/home/desktop/ghostty.nix
     ../../modules/home/desktop/gtk.nix
-    ../../modules/home/desktop/hypridle.nix
     ../../modules/home/desktop/imv.nix
-    ../../modules/home/desktop/mako.nix
     ../../modules/home/desktop/screenshots.nix
-    ../../modules/home/desktop/swaylock.nix
-    ../../modules/home/desktop/thunar.nix
-    ../../modules/home/desktop/vicinae.nix
-    ../../modules/home/desktop/waybar.nix
-    ../../modules/home/desktop/weather.nix
+    # ../../modules/home/desktop/vicinae.nix
     ../../modules/home/dev/composer.nix
     ../../modules/home/dev/vscode.nix
     ../../modules/home/dev/wordpress-source.nix
@@ -56,7 +50,6 @@
       libnotify
       mullvad-browser
       mycli
-      # mycli in v26.11 was failing, add back after https://github.com/NixOS/nixpkgs/issues/600446
       nethack
       nodejs_24
       nvtopPackages.full
@@ -99,7 +92,6 @@
       })
     ]
     ++ lib.optionals (osConfig.host.formFactor.type == "laptop") [
-      brightnessctl
       impala
     ];
 }

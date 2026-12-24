@@ -12,4 +12,3 @@ PipeWire with ALSA and PulseAudio compatibility layers (`modules/nixos/hardware/
 On Nostromo this is handled automatically:
 
 - `modules/nixos/hardware/samson-q9u-gain.nix`: a systemd timer (every 2 min) restores the Q9U "Mic Gain" to raw 51 (12 dB) whenever it drops below that, e.g. after a reconnect. Check with `systemctl list-timers restore-mic-gain`.
-- Waybar `custom/mic-gain` module shows the current hardware gain in dB; click it to open `alsamixer`.

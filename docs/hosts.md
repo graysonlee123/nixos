@@ -6,16 +6,17 @@ Network stack per host: [networking.md](./networking.md).
 
 - **CPU**: AMD
 - **Graphics**: Integrated AMD (Radeon)
-- **Brightness Control**: brightnessctl package for managing screen brightness
 - **Font Size**: Smaller font size for teeny Hi-DPI laptop display
 - **Fingerprint Reader**: Enabled via fprintd (`modules/nixos/hardware/fingerprint.nix`). Works for sudo, TTY login, and the ly greeter.
 
 **Fingerprint enrollment** (first-time setup or re-enrollment):
+
 ```bash
 sudo fprintd-enroll $USER
 ```
 
 **Verify enrollment:**
+
 ```bash
 sudo fprintd-verify $USER
 ```

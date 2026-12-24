@@ -6,8 +6,7 @@
     ../modules/nixos/core/xdg.nix
     ../modules/nixos/desktop/displays.nix
     ../modules/nixos/desktop/niri.nix
-    ../modules/nixos/desktop/thunar.nix
-    ../modules/nixos/desktop/vicinae.nix
+    ../modules/nixos/desktop/noctalia-shell.nix
     ../modules/nixos/desktop/vlc.nix
     ../modules/nixos/gaming/gamemode.nix
     ../modules/nixos/gaming/gpu-screen-recorder.nix
@@ -26,7 +25,6 @@
 
   environment.systemPackages = with pkgs; [
     gnome-calculator
-    swaybg
     kdePackages.kmines
     gnome-2048
     kdePackages.kbreakout

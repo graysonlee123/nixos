@@ -34,7 +34,7 @@ Details: [adguardhome.md](./adguardhome.md).
 | Layer         | Config                                                                      |
 | ------------- | --------------------------------------------------------------------------- |
 | Link manager  | Standalone **iwd** (no NetworkManager, no wpa_supplicant)                   |
-| UI            | **Impala** (TUI for iwd); Waybar network module click opens it              |
+| UI            | **Impala** (TUI for iwd)                                                    |
 | WiFi addressing | iwd built-in DHCP (`General.EnableNetworkConfiguration = true`)           |
 | Wired addressing | dhcpcd (`networking.useDHCP` default); `wlan0` and Docker interfaces denied so it doesn't fight iwd |
 | DNS           | iwd pushes DHCP-provided DNS to `resolvconf` (`Network.NameResolvingService`) |
@@ -61,7 +61,7 @@ journalctl -u iwd -b            # logs
 | Layer        | Config                                                          |
 | ------------ | --------------------------------------------------------------- |
 | Link manager | **NetworkManager** (default wpa_supplicant backend, wired use)  |
-| UI           | `nmtui`; Waybar network module click opens it                   |
+| UI           | `nmtui`                                                         |
 | Addressing   | NM internal DHCP client (lease from AGH on Sulaco)              |
 | DNS          | NM writes DHCP-provided DNS (Sulaco/AGH) via `resolvconf`       |
 | Config       | `hosts/nostromo/configuration.nix` (`networking.networkmanager.enable`) |

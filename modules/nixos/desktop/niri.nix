@@ -192,7 +192,7 @@ in {
         };
       };
 
-      spawn-at-startup = [["swaybg" "-i" "${config.stylix.image}" "-m" "fill"]];
+      spawn-at-startup = ["noctalia"];
 
       # Layout: column widths, gaps, focus ring, shadows.
       layout = {
@@ -225,6 +225,9 @@ in {
         };
       };
 
+      # Allows notification actions and window activation from Noctalia.
+      debug.honor-xdg-activation-with-invalid-serial = _: {};
+
       # Window rules: each list item -> one `window-rule { }` block.
       # `matches` items -> `match key="regex"` (all props). Rules without
       # `matches` apply to every window. default-* sizes only apply on open.
@@ -241,6 +244,17 @@ in {
           background-effect = {
             blur = true;
           };
+        }
+        # Noctalia
+        {
+          matches = [
+            {
+              app-id = "dev.noctalia.Noctalia";
+            }
+          ];
+          open-floating = true;
+          default-column-width = {fixed = 1080;};
+          default-window-height = {fixed = 920;};
         }
         # Unfocused windows fade slightly back.
         {
@@ -484,29 +498,6 @@ in {
         }
       ];
 
-      # Layer rules: same shape as window-rules, matched by namespace
-      # (`niri msg layers` lists them).
-      layer-rules = [
-        # Frosted bar. No mako rule: it draws all notifications on one
-        # surface, so blur/shadow would fill the gaps between them.
-        {
-          matches = [
-            {
-              namespace = "^waybar$";
-            }
-          ];
-          background-effect = {
-            blur = true;
-          };
-          popups = {
-            geometry-corner-radius = 6;
-            background-effect = {
-              blur = true;
-            };
-          };
-        }
-      ];
-
       # Keybinds: attr name = key combo.
       #   "Mod+B".spawn = "x";                    ->  Mod+B { spawn "x"; }
       #   "Mod+X" = _: { props...; content...; }  ->  Mod+X repeat=false { ... }
@@ -522,24 +513,30 @@ in {
         };
         "XF86AudioLowerVolume" = _: {
           props.allow-when-locked = true;
-          content.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- -l 1.0";
+          content.spawn-sh = "noctalia msg volume-down";
         };
         "XF86AudioRaiseVolume" = _: {
           props.allow-when-locked = true;
-          content.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ -l 1.0";
+          content.spawn-sh = "noctalia msg volume-up";
         };
         "XF86AudioMute" = _: {
           props.allow-when-locked = true;
-          content.spawn-sh = "playerctl play-pause";
+          content.spawn-sh = "noctalia msg media toggle";
         };
         "XF86MonBrightnessUp" = _: {
           props.allow-when-locked = true;
-          content.spawn-sh = "brightnessctl set +5%";
+          content.spawn-sh = "noctalia msg brightness-up";
         };
         "XF86MonBrightnessDown" = _: {
           props.allow-when-locked = true;
-          content.spawn-sh = "brightnessctl set 5%-";
+          content.spawn-sh = "noctalia msg brightness-down";
         };
+
+        # Noctalia
+        "Mod+Space".spawn-sh = "noctalia msg panel-toggle launcher";
+        "Mod+K".spawn-sh = "noctalia msg panel-toggle control-center";
+        "Alt+Tab".spawn-sh = "noctalia msg window-switcher hold";
+        "Alt+Shift+Tab".spawn-sh = "noctalia msg window-switcher hold reverse";
 
         "Mod+W".focus-window-up = _: {};
         "Mod+A".focus-column-left = _: {};
@@ -598,8 +595,6 @@ in {
         "Mod+M".maximize-window-to-edges = _: {};
         "Mod+Shift+M".fullscreen-window = _: {};
 
-        "Mod+Space".center-column = _: {};
-
         "Mod+Minus".set-column-width = "-10%";
         "Mod+Equal".set-column-width = "+10%";
 
@@ -624,13 +619,7 @@ in {
         };
 
         # Notifications
-        "Mod+N" = _: {
-          props.cooldown-ms = 75;
-          content.spawn-sh = "makoctl dismiss";
-        };
-        "Mod+Shift+N" = _: {
-          content.spawn-sh = "makoctl dismiss --all";
-        };
+        "Mod+N".content.spawn-sh = "notification-clear-active";
 
         # gpu-screen-recorder (modules/home/apps/gpu-screen-recorder.nix).
         "Mod+X" = _: {
@@ -651,7 +640,7 @@ in {
 
         "Mod+Grave" = _: {
           props.hotkey-overlay-title = "Vicinae: Open Clipboard History";
-          content.spawn = ["swaylock"];
+          content.spawn = ["noctalia msg session logout"];
         };
 
         # Vicinae commands

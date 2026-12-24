@@ -206,7 +206,4 @@ in {
       (lib.optionalAttrs (osConfig.host.formFactor.type != "server") skills)
       // {archify = "${archifySrc}/archify";};
   };
-
-  # Timeout notifications (by default, no timeout).
-  services.mako.settings."desktop-entry=\"com.mitchellh.ghostty\" summary=\"Claude Code\"".default-timeout = 4000;
 }
