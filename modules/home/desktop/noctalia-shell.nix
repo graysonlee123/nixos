@@ -14,8 +14,16 @@
     backdrop.blur_intensity = 0.66;
     backdrop.tint_intensity = 0.3;
 
+    location.auto_locate = false;
+    location.address = "Atlanta, GA";
+
     wallpaper.enabled = true;
     wallpaper.fill_mode = "crop";
     wallpaper.default.path = config.stylix.image;
+
+    weather.enabled = true;
+    weather.refresh_minutes = 30;
+    weather.unit = "imperial";
+    weather.effects = true;
   };
 }
