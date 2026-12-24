@@ -23,6 +23,7 @@ in {
                 "${config.sops.secrets."radicale/gray/password".path}"
               ];
             };
+            noctalia.enable = true;
             vdirsyncer.enable = true;
             khal = {
               enable = true;
