@@ -5,9 +5,9 @@
 }: {
   stylix = {
     enable = true;
-    targets = {
-      chromium.enable = false;
-    };
+
+    targets.chromium.enable = false;
+    targets.obsidian.enable = false;
 
     # Even on headless, requires a wallpaper
     image = ../../../assets/images/space-scene-lofi.png;
