@@ -498,6 +498,14 @@ in {
         }
       ];
 
+      # Noctalia: blurred overview wallpaper
+      layer-rules = [
+        {
+          matches = [{namespace = "^noctalia-backdrop";}];
+          place-within-backdrop = true;
+        }
+      ];
+
       # Keybinds: attr name = key combo.
       #   "Mod+B".spawn = "x";                    ->  Mod+B { spawn "x"; }
       #   "Mod+X" = _: { props...; content...; }  ->  Mod+X repeat=false { ... }

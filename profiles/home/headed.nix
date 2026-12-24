@@ -20,6 +20,7 @@
     ../../modules/home/desktop/ghostty.nix
     ../../modules/home/desktop/gtk.nix
     ../../modules/home/desktop/imv.nix
+    ../../modules/home/desktop/noctalia-shell.nix
     ../../modules/home/desktop/screenshots.nix
     # ../../modules/home/desktop/vicinae.nix
     ../../modules/home/dev/composer.nix

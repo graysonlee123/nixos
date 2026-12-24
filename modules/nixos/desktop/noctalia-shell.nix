@@ -6,9 +6,7 @@
   nix.settings.extra-substituters = ["https://noctalia.cachix.org"];
   nix.settings.extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
 
+  # Noctalia itself
   programs.noctalia.enable = true;
-  programs.noctalia = {
-    recommendedServices.enable = true;
-    systemd.enable = true;
-  };
+  programs.noctalia.recommendedServices.enable = true;
 }
