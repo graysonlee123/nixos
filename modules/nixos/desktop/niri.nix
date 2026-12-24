@@ -619,7 +619,7 @@ in {
         };
 
         # Notifications
-        "Mod+N".content.spawn-sh = "notification-clear-active";
+        "Mod+N".spawn-sh = "notification-clear-active";
 
         # gpu-screen-recorder (modules/home/apps/gpu-screen-recorder.nix).
         "Mod+X" = _: {
