@@ -627,7 +627,7 @@ in {
         };
 
         # Notifications
-        "Mod+N".spawn-sh = "notification-clear-active";
+        "Mod+N".spawn-sh = "noctalia msg notification-clear-active";
 
         # gpu-screen-recorder (modules/home/apps/gpu-screen-recorder.nix).
         "Mod+X" = _: {
