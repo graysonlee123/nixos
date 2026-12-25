@@ -541,7 +541,6 @@ in {
         };
 
         # Noctalia
-        "Mod+Space".spawn-sh = "noctalia msg panel-toggle launcher";
         "Mod+K".spawn-sh = "noctalia msg panel-toggle control-center";
         "Alt+Tab".spawn-sh = "noctalia msg window-switcher hold";
         "Alt+Shift+Tab".spawn-sh = "noctalia msg window-switcher hold reverse";
@@ -652,7 +651,7 @@ in {
         };
 
         # Vicinae commands
-        "Mod+Tab" = _: {
+        "Mod+Space" = _: {
           props.hotkey-overlay-title = "Vicinae: Toggle";
           content.spawn = ["vicinae" "toggle"];
         };

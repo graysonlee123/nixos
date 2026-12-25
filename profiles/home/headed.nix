@@ -17,7 +17,7 @@
     ../../modules/home/desktop/imv.nix
     ../../modules/home/desktop/noctalia-shell.nix
     ../../modules/home/desktop/screenshots.nix
-    # ../../modules/home/desktop/vicinae.nix
+    ../../modules/home/desktop/vicinae.nix
     ../../modules/home/dev/composer.nix
     ../../modules/home/dev/vscode.nix
     ../../modules/home/dev/wordpress-source.nix
