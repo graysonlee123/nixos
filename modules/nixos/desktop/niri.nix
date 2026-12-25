@@ -642,8 +642,10 @@ in {
           content.spawn = ["gsr-toggle"];
         };
 
-        # Region select, then annotate in satty (modules/home/desktop/screenshots.nix).
-        "Print".spawn-sh = "${pkgs.grim}/bin/grim -g \"$(${pkgs.slurp}/bin/slurp -b '#00000099' -c '#00ff41')\" - | ${pkgs.satty}/bin/satty --filename -";
+        # Region select, or fullscreen with alt.
+        # Window screenshot seems unavailable on Niri.
+        "Print".spawn-sh = "noctalia msg screenshot-region";
+        "Alt+Print".spawn-sh = "noctalia msg screenshot-fullscreen";
 
         "Mod+Grave" = _: {
           props.hotkey-overlay-title = "Lock";

@@ -121,6 +121,17 @@ in {
     nightlight.temperature_day = 6500;
     nightlight.temperature_night = 4000;
 
+    # Disable clipboard (handled by Vicinae).
+    shell.clipboard_enabled = false;
+
+    # Screenshots + annotations
+    shell.screenshot.annotate = true;
+    shell.screenshot.format = "png";
+    shell.screenshot.freeze_screen = true;
+    shell.screenshot.save_to_file = true;
+    shell.screenshot.directory = "/tmp";
+    shell.screenshot.filename_pattern = "screenshot_%Y%m%d_%H%M%S";
+
     # Auto mode: Stylix doesn't supply a light mode palette.
     theme.mode = "dark";
 
