@@ -646,8 +646,8 @@ in {
         "Print".spawn-sh = "${pkgs.grim}/bin/grim -g \"$(${pkgs.slurp}/bin/slurp -b '#00000099' -c '#00ff41')\" - | ${pkgs.satty}/bin/satty --filename -";
 
         "Mod+Grave" = _: {
-          props.hotkey-overlay-title = "Logout";
-          content.spawn = ["noctalia msg session logout"];
+          props.hotkey-overlay-title = "Lock";
+          content.spawn = ["noctalia" "msg" "session" "lock"];
         };
 
         # Vicinae commands
