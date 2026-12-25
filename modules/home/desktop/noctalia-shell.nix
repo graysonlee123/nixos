@@ -1,8 +1,4 @@
 {
-  config,
-  lib,
-  ...
-}: {
   programs.noctalia.enable = true;
 
   # Noctalia reads both; check `settings.toml` if misaligned.
@@ -17,10 +13,18 @@
     location.auto_locate = false;
     location.address = "Atlanta, GA";
 
+    # Fades over one hour, centered on sunset. Anchored to
+    # wall clock time (e.g. login at sunset + 15 minutes means
+    # screen will be tinted ~75%, according to time calculation).
+    nightlight.enabled = true;
+    nightlight.temperature_day = 6500;
+    nightlight.temperature_night = 4000;
+
+    # Wallpaper is set by Stylix
     wallpaper.enabled = true;
     wallpaper.fill_mode = "crop";
-    wallpaper.default.path = config.stylix.image;
 
+    # Based on location.address above
     weather.enabled = true;
     weather.refresh_minutes = 30;
     weather.unit = "imperial";
