@@ -1,9 +1,4 @@
-{
-  osConfig,
-  pkgs,
-  lib,
-  ...
-}: {
+{pkgs, ...}: {
   imports = [
     ./base.nix
     ../../modules/home/apps/chromium.nix
@@ -36,63 +31,59 @@
     ../../modules/home/system/xdg.nix
   ];
 
-  home.packages = with pkgs;
-    [
-      _2048-in-terminal
-      alsa-utils
-      asciiquarium
-      bibata-cursors
-      crawl
-      gimp
-      filezilla
-      grim
-      jdk25
-      phpstorm
-      libnotify
-      mullvad-browser
-      mycli
-      nethack
-      nodejs_24
-      nvtopPackages.full
-      obsidian
-      openlogi
-      pavucontrol
-      pgadmin4-desktopmode
-      (php.withExtensions ({
-        enabled,
-        all,
-      }:
-        enabled ++ [all.xdebug]))
-      phpPackages.composer
-      playerctl
-      pnpm
-      prismlauncher
-      python3
-      qalculate-gtk
-      r2modman
-      scc
-      serie
-      signal-desktop
-      slurp
-      teamspeak6-client
-      (tidal-hifi.overrideAttrs (old: {
-        postFixup =
-          (old.postFixup or "")
-          + ''
-            wrapProgram $out/bin/tidal-hifi --add-flags "--no-sandbox"
-          '';
-      }))
-      typescript-language-server
-      waylyrics
-      wf-recorder
-      wiremix
-      wl-clipboard
-      (wp-cli.override {
-        php = php;
-        phpIniFile = writeText "php.ini" (builtins.readFile "${php}/etc/php.ini");
-      })
-    ]
-    ++ lib.optionals (osConfig.host.formFactor.type == "laptop") [
-      impala
-    ];
+  home.packages = with pkgs; [
+    _2048-in-terminal
+    alsa-utils
+    asciiquarium
+    bibata-cursors
+    crawl
+    gimp
+    filezilla
+    grim
+    jdk25
+    phpstorm
+    libnotify
+    mullvad-browser
+    mycli
+    nethack
+    nodejs_24
+    nvtopPackages.full
+    obsidian
+    openlogi
+    pavucontrol
+    pgadmin4-desktopmode
+    (php.withExtensions ({
+      enabled,
+      all,
+    }:
+      enabled ++ [all.xdebug]))
+    phpPackages.composer
+    playerctl
+    pnpm
+    prismlauncher
+    python3
+    qalculate-gtk
+    r2modman
+    scc
+    serie
+    signal-desktop
+    slurp
+    teamspeak6-client
+    (tidal-hifi.overrideAttrs (old: {
+      postFixup =
+        (old.postFixup or "")
+        + ''
+          wrapProgram $out/bin/tidal-hifi --add-flags "--no-sandbox"
+        '';
+    }))
+    typescript-language-server
+    waylyrics
+    wf-recorder
+    wiremix
+    wl-clipboard
+    (wp-cli.override {
+      php = php;
+      phpIniFile = writeText "php.ini" (builtins.readFile "${php}/etc/php.ini");
+    })
+  ];
 }

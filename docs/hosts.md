@@ -23,14 +23,15 @@ sudo fprintd-verify $USER
 
 ### Power Management
 
-`auto-cpufreq` manages CPU frequency scaling across AC/battery transitions and post-sleep resume events. Configured via `modules/nixos/hardware/auto-cpufreq.nix`:
-
-- **Charger**: `performance` governor, `performance` EPP
-- **Battery**: `powersave` governor, `balance_power` EPP
+`tuned` manages power profiles (enabled in `modules/nixos/desktop/noctalia-shell.nix`). `ppdSupport` runs `tuned-ppd`, which serves the power-profiles-daemon D-Bus API, so Noctalia's power profile widget switches tuned profiles. `power-profiles-daemon` itself is off (conflicts with tuned).
 
 ```bash
-# Monitor CPU governor, EPP, and frequency in real-time
-sudo auto-cpufreq --monitor
+# Active tuned profile / list profiles
+tuned-adm active
+tuned-adm list
+
+# Profile as seen via the PPD D-Bus API (what Noctalia uses)
+busctl get-property net.hadess.PowerProfiles /net/hadess/PowerProfiles net.hadess.PowerProfiles ActiveProfile
 
 # Check current EPP
 cat /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference

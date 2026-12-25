@@ -31,29 +31,25 @@ Details: [adguardhome.md](./adguardhome.md).
 
 ## Corbelan (Laptop)
 
-| Layer         | Config                                                                      |
-| ------------- | --------------------------------------------------------------------------- |
-| Link manager  | Standalone **iwd** (no NetworkManager, no wpa_supplicant)                   |
-| UI            | **Impala** (TUI for iwd)                                                    |
-| WiFi addressing | iwd built-in DHCP (`General.EnableNetworkConfiguration = true`)           |
-| Wired addressing | dhcpcd (`networking.useDHCP` default); `wlan0` and Docker interfaces denied so it doesn't fight iwd |
-| DNS           | iwd pushes DHCP-provided DNS to `resolvconf` (`Network.NameResolvingService`) |
-| IPv6          | Off (also `Network.EnableIPv6 = false` in iwd; keys are case-sensitive)                              |
-| Config        | `hosts/corbelan/configuration.nix`                                          |
+| Layer        | Config                                                                    |
+| ------------ | ------------------------------------------------------------------------- |
+| Link manager | **NetworkManager** (default wpa_supplicant backend)                       |
+| UI           | Noctalia network widget, `nmtui`                                         |
+| Addressing   | NM internal DHCP client (lease from AGH on Sulaco when home)              |
+| DNS          | NM writes DHCP-provided DNS via `resolvconf`                              |
+| Config       | `hosts/corbelan/configuration.nix`                                        |
 
-Saved networks: `/var/lib/iwd/*.psk` (root-only). Per-network options like `AutoConnect` go in those files, not `main.conf`.
+MAC: `networking.networkmanager.wifi.macAddress = "permanent"`. Keep it: AdGuard Home identifies Corbelan by its permanent MAC (`data/lan.nix`).
 
-MAC randomization is off (iwd default `AddressRandomization = disabled`). Keep it that way: AdGuard Home identifies Corbelan by its permanent MAC (`data/lan.nix`).
+WiFi chip: MediaTek MT7925 (`mt7925e`).
 
-WiFi chip: MediaTek MT7925 (`mt7925e`). iwd access needs root or `wheel`.
-
-**Why no NetworkManager:** NM's iwd backend mirrors iwd known networks as in-memory NM profiles and calls iwd's `Forget` when those profiles go away. With Impala managing iwd directly, failed connects led to saved networks vanishing. Running iwd alone removes the sync layer.
+History: ran standalone iwd + Impala until 2026-12. NM's iwd backend had forgotten Impala-saved networks on failed connects; switched to plain NM (wpa_supplicant) so Noctalia's widget works. Don't reintroduce iwd/Impala alongside NM.
 
 ```bash
-impala                          # manage WiFi
-iwctl station wlan0 show        # connection state
-iwctl known-networks list       # saved networks
-journalctl -u iwd -b            # logs
+nmcli device wifi list          # scan
+nmcli device wifi connect SSID --ask
+nmcli connection show           # saved networks
+journalctl -u NetworkManager -b # logs
 ```
 
 ## Nostromo (Desktop)
