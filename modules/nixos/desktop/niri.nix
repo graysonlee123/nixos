@@ -542,7 +542,7 @@ in {
 
         # Noctalia
         "Mod+K".spawn-sh = "noctalia msg panel-toggle control-center";
-        "Alt+Tab".spawn-sh = "noctalia msg window-switcher hold";
+        "Mod+Tab".spawn-sh = "noctalia msg window-switcher hold";
         "Alt+Shift+Tab".spawn-sh = "noctalia msg window-switcher hold reverse";
 
         "Mod+W".focus-window-up = _: {};

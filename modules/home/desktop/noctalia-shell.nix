@@ -132,6 +132,11 @@ in {
     shell.screenshot.directory = "/tmp";
     shell.screenshot.filename_pattern = "screenshot_%Y%m%d_%H%M%S";
 
+    # Window switcher
+    shell.window_switcher.style = "grid";
+    shell.window_switcher.mru = true;
+    shell.window_switcher.show_all_outputs = false;
+
     # Auto mode: Stylix doesn't supply a light mode palette.
     theme.mode = "dark";
 
