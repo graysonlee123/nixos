@@ -1,4 +1,12 @@
-{osConfig, ...}: let
+{
+  osConfig,
+  pkgs,
+  ...
+}: let
+  avatar = pkgs.fetchurl {
+    url = "https://avatars.githubusercontent.com/u/40544548?ver=4";
+    hash = "sha256-3kT7KvlkWKr6hOtkG+bDnbM8aQDe2TQ/NH6GamXX5II=";
+  };
   mkLoginBox = output: {
     type = "login_box";
     inherit output;
@@ -136,6 +144,18 @@ in {
     shell.window_switcher.style = "grid";
     shell.window_switcher.mru = true;
     shell.window_switcher.show_all_outputs = false;
+
+    # Round corners on OLED Corbelan
+    shell.screen_corners.enabled = osConfig.networking.hostName == "corbelan";
+    shell.screen_corners.size = 32;
+
+    # Miscellaneous appearance
+    shell.avatar_path = avatar;
+    shell.corner_radius_scale = 1.5;
+    shell.panel.transparency_mode = "glass"; # Control center must be floating
+    shell.panel.control_center_placement = "floating";
+    shell.panel.session_placement = "floating";
+    shell.panel.wallpaper_placement = "floating";
 
     # Auto mode: Stylix doesn't supply a light mode palette.
     theme.mode = "dark";
