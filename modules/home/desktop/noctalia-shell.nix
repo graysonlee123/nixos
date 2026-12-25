@@ -19,6 +19,12 @@
     location.auto_locate = false;
     location.address = "Atlanta, GA";
 
+    # Lock screen
+    lockscreen.enabled = true;
+    lockscreen.blurred_desktop = true;
+    lockscreen.transition = ["crt"];
+    lockscreen.blur_intensity = 0.66;
+
     # 3:00: Lock session
     # 5:00: Turn screen off
     # 7:00: Suspend system
