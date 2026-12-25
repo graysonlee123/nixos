@@ -1,4 +1,63 @@
-{
+{osConfig, ...}: let
+  mkLoginBox = output: {
+    type = "login_box";
+    inherit output;
+    enabled = true;
+    cx = 823.0;
+    cy = 847.0;
+    box_width = 810.0;
+    box_height = 196.0;
+    placement_width = 1646.0;
+    placement_height = 1029.0;
+    rotation = 0.0;
+
+    settings = {
+      layout = "regular";
+      background_color = "surface_container";
+      background_opacity = 0.88;
+      background_radius = 12.0;
+      center_password_text = false;
+      input_opacity = 1.0;
+      input_radius = 6.0;
+      show_caps_lock = true;
+      show_keyboard_layout = true;
+      show_login_button = true;
+      show_media = false;
+      show_media_controls = true;
+      show_password_reveal = true;
+      show_session_buttons = true;
+      show_unlock_hint = true;
+      show_weather = true;
+    };
+  };
+
+  mkAudio = output: {
+    type = "fancy_audio_visualizer";
+    inherit output;
+    enabled = true;
+    cx = 823.0;
+    cy = 330.5;
+    box_width = 528.0;
+    box_height = 496.0;
+    placement_width = 1646.0;
+    placement_height = 1029.0;
+    rotation = 0.0;
+
+    settings = {
+      visualization_mode = "wave";
+      primary_color = "secondary";
+      secondary_color = "primary";
+      background = false;
+      bloom_intensity = 0.8;
+      fade_when_idle = true;
+      inner_diameter = 0.25;
+      ring_opacity = 0.5;
+      rotation_speed = 0.2;
+      sensitivity = 1.0;
+      wave_thickness = 0.6;
+    };
+  };
+in {
   programs.noctalia.enable = true;
 
   # Noctalia reads both; check `settings.toml` if misaligned.
@@ -24,6 +83,21 @@
     lockscreen.blurred_desktop = true;
     lockscreen.transition = ["crt"];
     lockscreen.blur_intensity = 0.66;
+
+    # Lock screen widgets
+    lockscreen_widgets.enabled = true;
+    # Listed widgets render in this order; keep in sync with lockscreen_widgets.widget.*.
+    lockscreen_widgets.widget_order = ["login-primary" "login-secondary" "audio-primary" "audio-secondary"];
+
+    # One login box + audio visualizer per display (widgets are bound to one output).
+    # Noctalia auto-creates `lockscreen-login-box@<output>`
+    # (persisted to settings.toml) for any output lacking a login_box widget.
+    # TODO: Coordinates captured on eDP-1 (1646x1029 logical); verify on other outputs.
+    lockscreen_widgets.widget."login-primary" = mkLoginBox osConfig.displays.primary.id;
+    lockscreen_widgets.widget."login-secondary" = mkLoginBox osConfig.displays.secondary.id;
+
+    lockscreen_widgets.widget."audio-primary" = mkAudio osConfig.displays.primary.id;
+    lockscreen_widgets.widget."audio-secondary" = mkAudio osConfig.displays.secondary.id;
 
     # 3:00: Lock session
     # 5:00: Turn screen off
