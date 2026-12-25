@@ -49,6 +49,21 @@ in {
     ];
   };
 
+  # DNS over Tailscale: split DNS route for the lab domain points here, so
+  # off-LAN tailnet devices resolve lab hosts (some routers' rebind protection
+  # drops the 100.x answers from public DNS).
+  networking.firewall.interfaces.tailscale0 = {
+    allowedTCPPorts = [dnsPort];
+    allowedUDPPorts = [dnsPort];
+  };
+
+  # Binding the Tailscale IP fails until tailscaled has assigned it; start
+  # after tailscaled. Upstream Restart=always + RestartSec=10 covers the gap.
+  systemd.services.adguardhome = {
+    after = ["tailscaled.service"];
+    wants = ["tailscaled.service"];
+  };
+
   # Fallback keeps sulaco resolving (rollbacks, rebuilds) if AdGuard dies
   networking.nameservers = ["127.0.0.1" "9.9.9.9"];
   networking.networkmanager.dns = "none";
@@ -75,6 +90,7 @@ in {
       dns = {
         bind_hosts = [
           config.lan.hosts.sulaco.ips.lan
+          config.lan.hosts.sulaco.ips.tailscale
           "127.0.0.1"
         ];
         port = dnsPort;

@@ -29,6 +29,13 @@ Web UI: `adguardhome.lab.ggantek.net` (reverse proxied via Caddy from port 3000)
 - **Fallback**: Cloudflare DoH
 - **Port**: 53 (TCP + UDP, opened manually since `openFirewall` only covers web UI)
 - **DNSSEC**: enabled
+- **Listen**: LAN IP, Tailscale IP (`100.93.40.89`, port 53 opened on `tailscale0`), `127.0.0.1`
+
+### Tailscale split DNS
+
+Tailscale admin console → DNS → Nameservers → Custom: `100.93.40.89`, **Restrict to domain** `lab.ggantek.net`. Off-LAN tailnet devices (with `--accept-dns`, the default) send lab queries to AGH over Tailscale. Needed because some routers' DNS rebind protection drops public answers pointing at `100.x` (Corbelan on a foreign network got `NOERROR`, 0 answers, `EDE: 15 (Blocked)`).
+
+AGH starts after `tailscaled`; upstream `Restart=always` (10 s) retries until the Tailscale IP exists (bind fails before that).
 
 ## DHCP
 
@@ -63,4 +70,5 @@ Generated with `mkpasswd -m bcrypt`. Stored as bcrypt hash in the Nix module (sa
 
 - `openFirewall` only opens the web UI port (3000), not DNS (53) or DHCP (67-68). These ports must be opened separately.
 - Sulaco must use `127.0.0.1` as its nameserver, not the router. Otherwise: DNS loop.
+- Adding a `bind_hosts` IP that isn't assigned yet makes AGH exit; see the Tailscale ordering above.
 - Rate limit (`ratelimit`) applies per `/24` subnet. Set to 300 to avoid false blocks from high-traffic devices.
