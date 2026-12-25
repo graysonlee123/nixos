@@ -74,6 +74,21 @@ in {
     bluetooth.connect_when_enabled = true;
     bluetooth.connection_notifications = true;
 
+    # 3:00: Lock session
+    # 5:00: Turn screen off
+    # 7:00: Suspend system
+    idle.behavior_order = ["lock" "screen-off" "suspend"];
+    idle.pre_action_fade_seconds = 0;
+    idle.behavior.lock.timeout = 180;
+    idle.behavior.lock.action = "lock";
+    idle.behavior.lock.enabled = true;
+    idle.behavior.screen-off.timeout = 180 + 120;
+    idle.behavior.screen-off.action = "screen_off";
+    idle.behavior.screen-off.enabled = true;
+    idle.behavior.suspend.timeout = 180 + 120 + 120;
+    idle.behavior.suspend.action = "lock_and_suspend";
+    idle.behavior.suspend.enable = true;
+
     # Location
     location.auto_locate = false;
     location.address = "Atlanta, GA";
@@ -98,21 +113,6 @@ in {
 
     lockscreen_widgets.widget."audio-primary" = mkAudio osConfig.displays.primary.id;
     lockscreen_widgets.widget."audio-secondary" = mkAudio osConfig.displays.secondary.id;
-
-    # 3:00: Lock session
-    # 5:00: Turn screen off
-    # 7:00: Suspend system
-    idle.behavior_order = ["lock" "screen-off" "suspend"];
-    idle.pre_action_fade_seconds = 0;
-    idle.behavior.lock.timeout = 180;
-    idle.behavior.lock.action = "lock";
-    idle.behavior.lock.enabled = true;
-    idle.behavior.screen-off.timeout = 180 + 120;
-    idle.behavior.screen-off.action = "screen_off";
-    idle.behavior.screen-off.enabled = true;
-    idle.behavior.suspend.timeout = 180 + 120 + 120;
-    idle.behavior.suspend.action = "lock_and_suspend";
-    idle.behavior.suspend.enable = true;
 
     # Fades over one hour, centered on sunset. Anchored to
     # wall clock time (e.g. login at sunset + 15 minutes means
