@@ -37,7 +37,6 @@
     alejandra
     bandwhich
     bat
-    ddev
     dig
     dive
     docker
@@ -45,7 +44,6 @@
     ffmpeg
     gh
     git-crypt
-    glow
     httpie
     httpie-desktop
     imagemagick

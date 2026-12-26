@@ -18,7 +18,7 @@ Nostromo/Corbelan
    khal (calendar TUI)   khard (contacts TUI)
 ```
 
-Radicale runs on Sulaco and stores collections as flat files. vdirsyncer keeps local directories in sync with the server. khal and khard read/write the local directories. Thunderbird (calendar GUI) skips the local directories and talks CalDAV to Radicale directly; vdirsyncer picks up its changes on the next sync.
+Radicale runs on Sulaco and stores collections as flat files. vdirsyncer keeps local directories in sync with the server. khal and khard read/write the local directories.
 
 ## Configuration Files
 
@@ -29,7 +29,6 @@ Radicale runs on Sulaco and stores collections as flat files. vdirsyncer keeps l
 | khal        | `modules/home/pim/khal.nix`           |
 | khard       | `modules/home/pim/khard.nix`          |
 | Calendars   | `modules/home/pim/calendar.nix`       |
-| Thunderbird | `modules/home/apps/thunderbird.nix`   |
 | Contacts    | `modules/home/pim/contacts.nix`       |
 | Collections | `data/radicale-collections.nix`       |
 
@@ -109,12 +108,6 @@ khal interactive       # TUI calendar view
 khal new 2h meeting    # new 2-hour event starting now
 khal list              # list upcoming events
 ```
-
-### Thunderbird (calendar and contacts GUI)
-
-Every calendar and address book in `data/radicale-collections.nix` is added to Thunderbird automatically (headed hosts only); calendars get their configured color. `Personal` is the default for new events. On first launch, Thunderbird asks for the Radicale password for `gray` (possibly once per calendar or address book); tick "Use Password Manager to remember this password". The password is the same one as in `radicale/gray/password` (`secrets/headed.yaml`).
-
-**Contacts edited in Thunderbird become vCard 4.0.** Thunderbird saves new and edited contacts as vCard 4.0, which breaks iMessage contact linking on iPhone (see [iOS Compatibility](#ios-compatibility)). Use Thunderbird to read contacts, and create or edit them with khard (vCard 3.0).
 
 ### khard (contacts)
 

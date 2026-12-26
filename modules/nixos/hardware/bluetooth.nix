@@ -1,6 +1,4 @@
-{pkgs, ...}: {
+{
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
-
-  environment.systemPackages = [pkgs.bluetui];
 }

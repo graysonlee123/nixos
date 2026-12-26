@@ -5,7 +5,6 @@
     ../../modules/home/apps/dolphin-emu.nix
     ../../modules/home/apps/gpu-screen-recorder.nix
     ../../modules/home/apps/mangohud.nix
-    ../../modules/home/apps/thunderbird.nix
     ../../modules/home/apps/vesktop.nix
     ../../modules/home/apps/via.nix
     ../../modules/home/cli/lftp.nix
@@ -32,7 +31,6 @@
   ];
 
   home.packages = with pkgs; [
-    _2048-in-terminal
     alsa-utils
     asciiquarium
     bibata-cursors
@@ -44,12 +42,9 @@
     phpstorm
     libnotify
     mullvad-browser
-    mycli
-    nethack
     nodejs_24
     nvtopPackages.full
     obsidian
-    openlogi
     pavucontrol
     pgadmin4-desktopmode
     (php.withExtensions ({

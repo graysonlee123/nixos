@@ -135,7 +135,6 @@ sudo tailscale up --auth-key=KEY
 - **Terminal Tools**: vim, fzf, ripgrep, tealdeer, zoxide
 - **Utilities**: wl-clipboard, wp-cli, rclone, restic, satty (screenshots)
 - **Media**: vlc, wf-recorder
-- **Entertainment**: 2048-in-terminal, asciiquarium, crawl, nethack
 - **Other**: tree, zip/unzip, jq, nixfmt, dig, speedtest-cli, pnpm
 
 ### Audio
