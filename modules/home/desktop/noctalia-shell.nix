@@ -157,7 +157,12 @@ in {
     bar.default.center = ["clock" "divider" "weather"];
     bar.default.end =
       [
-        "group:g1"
+        "spacer"
+        "cpu"
+        "temp"
+        "ram"
+        "disk"
+        "spacer"
         "tray"
       ]
       ++ (lib.optional (osConfig.host.formFactor.type
@@ -179,19 +184,6 @@ in {
     bar.default.radius_bottom_left = 12;
     bar.default.radius_bottom_right = 12;
     bar.default.dead_zone.actions.left = "panel-toggle control-center";
-    bar.default.capsule_group = [
-      {
-        id = "g1";
-        members = [
-          "spacer"
-          "cpu"
-          "temp"
-          "ram"
-          "disk"
-          "spacer"
-        ];
-      }
-    ];
 
     # Widgets
     widget.audio_visualizer.show_wave = true;
