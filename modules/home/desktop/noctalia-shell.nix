@@ -68,6 +68,7 @@
   };
 in {
   programs.noctalia.enable = true;
+  programs.noctalia.package = osConfig.programs.noctalia.package;
 
   # Noctalia reads both; check `settings.toml` if misaligned.
   #

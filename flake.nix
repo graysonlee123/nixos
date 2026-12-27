@@ -60,6 +60,12 @@
     vicinae-extensions.url = "github:vicinaehq/extensions?rev=abaaecbca784aa977390ceef749086ef648bce74";
     vicinae-extensions.inputs.nixpkgs.follows = "nixpkgs-unstable";
     vicinae-extensions.inputs.vicinae.follows = "vicinae";
+
+    # https://github.com/noctalia-dev/noctalia/
+    #
+    # `follows` intentionally ignored, in order to hit binary cache. This does mean that
+    # an additional copy of nixpkgs is used.
+    noctalia.url = "github:noctalia-dev/noctalia?rev=102ad37c506cfa11607b041bb1f32e9c1cac1b36";
   };
 
   outputs = inputs: let

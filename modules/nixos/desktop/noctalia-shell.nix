@@ -1,4 +1,8 @@
 {
+  inputs,
+  pkgs,
+  ...
+}: {
   # Profile tuner, required by Noctalia
   services.tuned.enable = true;
 
@@ -8,5 +12,6 @@
 
   # Noctalia itself
   programs.noctalia.enable = true;
+  programs.noctalia.package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
   programs.noctalia.recommendedServices.enable = true;
 }
