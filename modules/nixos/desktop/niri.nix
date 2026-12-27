@@ -544,6 +544,7 @@ in {
         "Mod+Tab".spawn-sh = "noctalia msg window-switcher hold";
         "Alt+Shift+Tab".spawn-sh = "noctalia msg window-switcher hold reverse";
 
+        # Niri
         "Mod+W".focus-window-up = _: {};
         "Mod+A".focus-column-left = _: {};
         "Mod+S".focus-window-down = _: {};

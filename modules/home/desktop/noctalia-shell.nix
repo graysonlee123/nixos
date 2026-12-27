@@ -1,5 +1,6 @@
 {
   osConfig,
+  lib,
   pkgs,
   ...
 }: let
@@ -128,6 +129,96 @@ in {
     nightlight.enabled = true;
     nightlight.temperature_day = 6500;
     nightlight.temperature_night = 4000;
+
+    # Notifications
+    notifications.keep_dismissed_in_history = false;
+    notifications.history_retention_hours = 12;
+    notifications.max_visible = 6;
+
+    # Bar
+    bar.order = ["default"];
+    bar.default.position = "top";
+    bar.default.margin_ends = 64;
+    bar.default.padding = 14;
+    bar.default.widget_spacing = 6;
+    bar.default.start = [
+      "control-center"
+      "settings"
+      "power_profile"
+      "nightlight"
+      "notifications"
+      "wallpaper"
+      "spacer"
+      "workspaces"
+      "spacer"
+      "media"
+    ];
+    bar.default.center = ["clock" "divider" "weather"];
+    bar.default.end =
+      [
+        "group:g1"
+        "tray"
+      ]
+      ++ (lib.optional (osConfig.host.formFactor.type
+        == "laptop") [
+        "bluetooth"
+        "battery"
+        "brightness"
+      ])
+      ++ [
+        "volume"
+        "network"
+        "spacer"
+        "session"
+      ];
+    bar.default.thickness = 34;
+    bar.default.background_opacity = 0.66;
+    bar.default.radius_top_left = 0;
+    bar.default.radius_top_right = 0;
+    bar.default.radius_bottom_left = 12;
+    bar.default.radius_bottom_right = 12;
+    bar.default.dead_zone.actions.left = "panel-toggle control-center";
+    bar.default.capsule_group = [
+      {
+        id = "g1";
+        members = [
+          "spacer"
+          "cpu"
+          "temp"
+          "ram"
+          "disk"
+          "spacer"
+        ];
+      }
+    ];
+
+    # Widgets
+    widget.audio_visualizer.show_wave = true;
+    widget.control-center.glyph = "home";
+    widget.session.glyph = "power";
+    widget.clock.format = "{:%d/%m/%y} {:%H:%M:%S}";
+    widget.media.hide_when_no_media = true;
+
+    widget.cpu.type = "sysmon";
+    widget.cpu.stat = "cpu_usage";
+
+    widget.cpu-graph.type = "sysmon";
+    widget.cpu-graph.stat = "cpu_usage";
+    widget.cpu-graph.visualization = "graph";
+    widget.cpu-graph.show_value = false;
+
+    widget.disk.type = "sysmon";
+    widget.disk.stat = "disk_used_pct";
+    widget.disk.path = "/";
+
+    widget.divider.type = "text";
+    widget.divider.text = " | ";
+
+    widget.ram.type = "sysmon";
+    widget.ram.stat = "ram_used";
+
+    widget.temp.type = "sysmon";
+    widget.temp.stat = "cpu_temp";
 
     # Disable clipboard (handled by Vicinae).
     shell.clipboard_enabled = false;
