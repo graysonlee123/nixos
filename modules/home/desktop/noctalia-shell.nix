@@ -255,7 +255,7 @@ in {
     widget.audio_visualizer.show_wave = true;
     widget.control-center.glyph = "home";
     widget.session.glyph = "power";
-    widget.clock.format = "{:%d/%m/%y} {:%H:%M:%S}";
+    widget.clock.format = "{:%a %m/%d/%Y} {:%H:%M:%S}"; # e.g. Mon 12/28/2026 16:04:38
     widget.media.hide_when_no_media = true;
     widget.media.max_length = 300; # default 220
 
