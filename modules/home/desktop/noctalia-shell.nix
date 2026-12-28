@@ -69,11 +69,7 @@
     };
   };
   isLaptop = osConfig.host.formFactor.type == "laptop";
-  barStart = [
-    "control-center"
-    "spacer"
-    "workspaces"
-  ];
+  barStart = ["workspaces"];
 in {
   # Noctalia's own HM module (replaces HM's built-in one); adds `extraPackages`.
   imports = [inputs.noctalia.homeModules.default];
@@ -207,8 +203,8 @@ in {
     bar.default.padding = 14;
     bar.default.widget_spacing = 6;
     # Layout system:
-    #   start  = navigate: control center (corner anchor), workspaces, media
-    #   center = time: clock, weather (nothing else)
+    #   start  = navigate: workspaces; media + lyrics on primary output only
+    #   center = hub: control center | clock | weather
     #   end    = system, info -> controls -> exit:
     #            tray | health | connections | levels | alerts | session (corner anchor)
     # Rarely-clicked toggles live in control center shortcuts, not the bar.
@@ -218,21 +214,21 @@ in {
       match = osConfig.displays.primary.id;
       start = barStart ++ ["spacer" "media" "spacer" "lyrics"];
     };
-    bar.default.center = ["clock" "divider" "weather"];
+    bar.default.center = ["control-center" "divider" "clock" "divider" "weather"];
     bar.default.end =
-      ["tray" "spacer"]
+      ["tray" "divider"]
       # Health
-      ++ ["cpu" "temp" "ram" "disk" "spacer"]
+      ++ ["cpu" "temp" "ram" "disk" "divider"]
       # Connections
       ++ ["network"]
       ++ lib.optionals isLaptop ["bluetooth"]
-      ++ ["spacer"]
+      ++ ["divider"]
       # Levels
       ++ ["volume"]
       ++ lib.optionals isLaptop ["brightness" "battery"]
-      ++ ["spacer"]
+      ++ ["divider"]
       # Alerts / activity
-      ++ ["notifications" "screen-recorder" "spacer"]
+      ++ ["notifications" "screen-recorder" "divider"]
       ++ ["session"];
 
     # Control center Home shortcuts (max 6). Settings window: Mod+Comma (niri).
