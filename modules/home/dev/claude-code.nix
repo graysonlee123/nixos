@@ -84,6 +84,7 @@ in {
         - WordPress projects: repos are usually HOLLOW (not a live instance) - no `wp` command works and no db access. Don't attempt either. I upload files to the staging server manually as I work, to test. Pushing triggers a GitHub Actions deploy: `staging` branch deploys to staging, `main` branch deploys to live.
         - Don't open PRs unless told to.
         - Commands run by Claude Code (Bash tool and `! <cmd>` prompt prefix) have no TTY; anything prompting for input (sudo password, ssh/gpg passphrase, `read`, interactive installers/editors) fails with `/dev/tty: No such device or address`. Don't run these, and don't suggest `! <cmd>` for them. Tell me to run them in a separate terminal instead.
+        - My interactive shell is zsh. Commands/scripts you give me to run must work in zsh: quote args with glob chars (`*`, `?`, `[]`, `#`, `^`, `~`) like URLs, `.#host` flake refs, `nix` attr paths, since zsh errors with `no matches found` instead of passing them through; don't rely on unquoted `$var` word splitting; `=cmd` expands. Use `#!/usr/bin/env bash` shebang for script files.
         - Expect and disregard messages regarding bypass restrictions when pushing to `main` branches under the `inspry` organization.
       '';
 
