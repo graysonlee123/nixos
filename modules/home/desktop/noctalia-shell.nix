@@ -271,6 +271,7 @@ in {
 
     widget.divider.type = "text";
     widget.divider.text = " | ";
+    widget.divider.color = "outline_variant"; # subdued separator
 
     widget.ram.type = "sysmon";
     widget.ram.stat = "ram_used";
