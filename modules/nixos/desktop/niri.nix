@@ -509,6 +509,10 @@ in {
       #   "Mod+X" = _: { props...; content...; }  ->  Mod+X repeat=false { ... }
       binds = {
         "Mod+Shift+Slash".show-hotkey-overlay = _: {};
+        "Mod+I" = _: {
+          props.repeat = false;
+          content.toggle-overview = _: {};
+        };
         "Mod+Shift+Q" = _: {
           props.repeat = false;
           content.close-window = _: {};
