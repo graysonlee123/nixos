@@ -239,9 +239,11 @@ in {
     # Auto mode: Stylix doesn't supply a light mode palette.
     theme.mode = "dark";
 
-    # Wallpaper is set by Stylix
+    # Wallpaper image is set by Stylix
     wallpaper.enabled = true;
     wallpaper.fill_mode = "crop";
+    wallpaper.transition = ["crt"];
+    wallpaper.transition_on_startup = true;
 
     # Based on location.address above
     weather.enabled = true;
