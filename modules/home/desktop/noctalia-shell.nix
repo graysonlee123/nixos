@@ -69,6 +69,8 @@
     };
   };
   isLaptop = osConfig.host.formFactor.type == "laptop";
+  # VRAM needs a dedicated GPU; integrated GPUs report it as unavailable.
+  hasDedicatedGpu = lib.elem "nvidia" osConfig.services.xserver.videoDrivers;
   barStart = ["workspaces" "divider" "tray"];
 in {
   # Noctalia's own HM module (replaces HM's built-in one); adds `extraPackages`.
@@ -217,7 +219,9 @@ in {
     bar.default.center = ["control-center" "divider" "clock" "divider" "weather"];
     bar.default.end =
       # Health
-      ["cpu" "temp" "ram" "disk" "divider"]
+      ["cpu" "temp" "ram"]
+      ++ lib.optionals hasDedicatedGpu ["vram"]
+      ++ ["disk" "divider"]
       # Connections
       ++ ["network"]
       ++ lib.optionals isLaptop ["bluetooth"]
@@ -271,6 +275,10 @@ in {
     widget.ram.type = "sysmon";
     widget.ram.stat = "ram_used";
     widget.ram.show_value = false;
+
+    widget.vram.type = "sysmon";
+    widget.vram.stat = "gpu_vram";
+    widget.vram.show_value = false;
 
     widget.temp.type = "sysmon";
     widget.temp.stat = "cpu_temp";
