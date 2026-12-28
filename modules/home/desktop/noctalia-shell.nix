@@ -197,7 +197,7 @@ in {
     # Bar
     bar.order = ["default"];
     bar.default.position = "top";
-    bar.default.margin_ends = 64;
+    bar.default.margin_ends = 16;
     bar.default.padding = 14;
     bar.default.widget_spacing = 6;
     bar.default.start = [
@@ -253,21 +253,27 @@ in {
 
     widget.cpu.type = "sysmon";
     widget.cpu.stat = "cpu_usage";
+    widget.cpu.show_value = false;
 
     widget.disk.type = "sysmon";
     widget.disk.stat = "disk_used_pct";
     widget.disk.path = "/";
+    widget.disk.show_value = false;
 
     widget.divider.type = "text";
     widget.divider.text = " | ";
 
     widget.ram.type = "sysmon";
     widget.ram.stat = "ram_used";
+    widget.ram.show_value = false;
 
     widget.temp.type = "sysmon";
     widget.temp.stat = "cpu_temp";
+    widget.temp.show_value = false;
 
     widget.screen-recorder.type = "noctalia/screen_recorder:recorder";
+
+    widget.network.show_label = false;
 
     # Disable clipboard (handled by Vicinae).
     shell.clipboard_enabled = false;
