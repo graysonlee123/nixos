@@ -31,6 +31,8 @@
       "dcu" = "docker compose up";
       "dcud" = "docker compose up -d";
       "dclf" = "docker compose logs --follow";
+      "snrs" = "sudo nixos-rebuild switch --flake ~/repos/me/nixos";
+      "snrt" = "sudo nixos-rebuild test --flake ~/repos/me/nixos";
       "lftpi" = "lftp -e 'set ssl:verify-certificate no'";
     };
     initContent =
