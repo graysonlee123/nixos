@@ -136,6 +136,15 @@ in {
     notification.history_retention_hours = 12;
     notification.max_visible = 6;
 
+    # Claude Code "waiting for input" pings (via Ghostty): toast only, no sound or history.
+    notification.filter.claude-code = {
+      enabled = true;
+      match_content = "^Claude Code$";
+      show_toast = true;
+      play_sound = false;
+      save_history = false;
+    };
+
     # Bar
     bar.order = ["default"];
     bar.default.position = "top";
