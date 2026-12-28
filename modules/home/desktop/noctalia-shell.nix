@@ -97,7 +97,7 @@ in {
     idle.behavior.screen-off.enabled = true;
     idle.behavior.suspend.timeout = 180 + 120 + 120;
     idle.behavior.suspend.action = "lock_and_suspend";
-    idle.behavior.suspend.enable = true;
+    idle.behavior.suspend.enabled = true;
 
     # Location
     location.auto_locate = false;
@@ -132,9 +132,9 @@ in {
     nightlight.temperature_night = 4000;
 
     # Notifications
-    notifications.keep_dismissed_in_history = false;
-    notifications.history_retention_hours = 12;
-    notifications.max_visible = 6;
+    notification.keep_dismissed_in_history = false;
+    notification.history_retention_hours = 12;
+    notification.max_visible = 6;
 
     # Bar
     bar.order = ["default"];
@@ -165,7 +165,7 @@ in {
         "spacer"
         "tray"
       ]
-      ++ (lib.optional (osConfig.host.formFactor.type
+      ++ (lib.optionals (osConfig.host.formFactor.type
         == "laptop") [
         "bluetooth"
         "battery"
@@ -194,11 +194,6 @@ in {
 
     widget.cpu.type = "sysmon";
     widget.cpu.stat = "cpu_usage";
-
-    widget.cpu-graph.type = "sysmon";
-    widget.cpu-graph.stat = "cpu_usage";
-    widget.cpu-graph.visualization = "graph";
-    widget.cpu-graph.show_value = false;
 
     widget.disk.type = "sysmon";
     widget.disk.stat = "disk_used_pct";
