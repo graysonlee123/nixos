@@ -625,15 +625,15 @@ in {
         "Mod+N".spawn-sh = "noctalia msg notification-clear-active";
 
         # Noctalia screen recorder plugin (modules/home/desktop/noctalia-shell.nix).
-        "Mod+X" = _: {
+        "Mod+J" = _: {
           props.hotkey-overlay-title = "Recorder: Save replay";
           content.spawn-sh = "noctalia msg plugin noctalia/screen_recorder:service all replay-save";
         };
-        "Mod+Shift+X" = _: {
+        "Mod+H" = _: {
           props.hotkey-overlay-title = "Recorder: Toggle recording";
           content.spawn-sh = "noctalia msg plugin noctalia/screen_recorder:service all toggle";
         };
-        "Mod+Ctrl+X" = _: {
+        "Mod+Ctrl+J" = _: {
           props.hotkey-overlay-title = "Recorder: Toggle replay buffer";
           content.spawn-sh = "noctalia msg plugin noctalia/screen_recorder:service all replay-toggle";
         };
