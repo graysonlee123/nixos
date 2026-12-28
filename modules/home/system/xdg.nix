@@ -63,6 +63,7 @@
     publicShare = "${config.home.homeDirectory}/public";
     templates = "${config.home.homeDirectory}/templates";
     videos = "${config.home.homeDirectory}/videos";
+    projects = "${config.home.homeDirectory}/repos";
   };
 
   # GTK file picker sidebar
