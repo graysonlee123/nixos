@@ -510,10 +510,6 @@ in {
       #   "Mod+X" = _: { props...; content...; }  ->  Mod+X repeat=false { ... }
       binds = {
         "Mod+Shift+Slash".show-hotkey-overlay = _: {};
-        "Mod+Shift+Tab" = _: {
-          props.repeat = false;
-          content.toggle-overview = _: {};
-        };
         "Mod+Shift+Q" = _: {
           props.repeat = false;
           content.close-window = _: {};
@@ -542,7 +538,7 @@ in {
         # Noctalia
         "Mod+K".spawn-sh = "noctalia msg panel-toggle control-center";
         "Mod+Tab".spawn-sh = "noctalia msg window-switcher hold";
-        "Alt+Shift+Tab".spawn-sh = "noctalia msg window-switcher hold reverse";
+        "Mod+Shift+Tab".spawn-sh = "noctalia msg window-switcher hold reverse";
         "Mod+P".spawn-sh = "noctalia msg color-pick";
 
         # Niri
