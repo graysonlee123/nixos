@@ -369,23 +369,36 @@ in {
             proportion = 0.33332;
           };
         }
-        # Chat applications: open on secondary display. Maximize to edges on desktops.
-        ({
-            matches = [
-              {
-                app-id = "^vesktop$";
-              }
-              {
-                # Google Chat PWA
-                app-id = "^chrome-pommaclcbfghclhalboakcipcmmndhcj-";
-              }
-            ];
-            open-focused = false;
-            open-on-output = config.displays.secondary.id;
-          }
-          // lib.optionalAttrs (config.host.formFactor.type != "laptop") {
-            open-maximized = true;
-          })
+        # Chat applications: open unfocused on secondary display at 2/3 width.
+        {
+          matches = [
+            {
+              app-id = "^vesktop$";
+            }
+            {
+              # Google Chat PWA
+              app-id = "^chrome-pommaclcbfghclhalboakcipcmmndhcj-";
+            }
+          ];
+          open-focused = false;
+          open-on-output = config.displays.secondary.id;
+          default-column-width = {
+            proportion = 0.66667;
+          };
+        }
+        # Signal: open unfocused on secondary display at 1/3 width.
+        {
+          matches = [
+            {
+              app-id = "^signal$";
+            }
+          ];
+          open-focused = false;
+          open-on-output = config.displays.secondary.id;
+          default-column-width = {
+            proportion = 0.33332;
+          };
+        }
         # Steam secondary windows
         {
           matches = [
