@@ -7,7 +7,6 @@
     ../modules/nixos/desktop/displays.nix
     ../modules/nixos/desktop/niri.nix
     ../modules/nixos/desktop/noctalia-shell.nix
-    ../modules/nixos/desktop/thunar.nix
     ../modules/nixos/desktop/vicinae.nix
     ../modules/nixos/desktop/vlc.nix
     ../modules/nixos/gaming/gamemode.nix

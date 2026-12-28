@@ -402,31 +402,17 @@ in {
             proportion = 0.33332;
           };
         }
-        # Thunar
+        # Luciole
         {
           matches = [
             {
-              app-id = "^thunar$";
+              app-id = "^dev\\.noctalia\\.luciole$";
               is-floating = false;
             }
           ];
           default-column-width = {
             proportion = 0.5;
           };
-        }
-        # Thunar secondary windows
-        {
-          matches = [
-            {
-              app-id = "^thunar$";
-              title = "^Rename";
-            }
-            {
-              app-id = "^thunar$";
-              title = "^File Operation Progress$";
-            }
-          ];
-          open-floating = true;
         }
         # JetBrains hover popups (full text of truncated list items) open as
         # tiny untitled windows. Taking focus warps the cursor to them, then back
@@ -613,7 +599,7 @@ in {
         # Quick apps
         "Mod+B".spawn = "chromium";
         "Mod+C".spawn = "code";
-        "Mod+Backslash".spawn = "thunar";
+        "Mod+Backslash".spawn = "luciole";
         "Mod+O".spawn = "obsidian";
 
         # Terminal
@@ -692,7 +678,7 @@ in {
   # the 10s default.
   services.logind.settings.Login.UserStopDelaySec = 5;
 
-  # File pickers: GTK3 dialog (Thunar's toolkit, Stylix-themed) instead of
+  # File pickers: GTK3 dialog (Stylix-themed) instead of
   # GNOME's libadwaita one. Merges into the niri module's portal defaults.
   xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = "gtk";
 
