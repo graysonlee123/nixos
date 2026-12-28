@@ -648,10 +648,12 @@ in {
         "Print".spawn-sh = "noctalia msg screenshot-region";
         "Alt+Print".spawn-sh = "noctalia msg screenshot-fullscreen";
 
-        "Mod+Grave" = _: {
+        # Lock needs Shift to avoid accidental locks; bare key just reminds.
+        "Mod+Shift+Grave" = _: {
           props.hotkey-overlay-title = "Lock";
           content.spawn = ["noctalia" "msg" "session" "lock"];
         };
+        "Mod+Grave".spawn = ["noctalia" "msg" "notification-show" "Lock" "Use Mod+Shift+` to lock"];
 
         # Vicinae commands
         "Mod+Space" = _: {
