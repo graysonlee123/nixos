@@ -34,7 +34,7 @@ This repository contains my declarative NixOS system configuration, including:
 │   │   ├── network/                # networking, openssh, tailscale, mullvad
 │   │   ├── hardware/               # nvidia, bluetooth, fingerprint, audio...
 │   │   ├── security/               # 1password, clamav, keyring
-│   │   ├── desktop/                # niri, thunar, vicinae
+│   │   ├── desktop/                # noctalia, niri, thunar, vicinae
 │   │   ├── gaming/                 # steam, gamemode
 │   │   └── services/               # headless services (jellyfin, caddy...)
 │   └── home/                       # Home Manager modules, grouped by category
@@ -284,7 +284,7 @@ See [docs/development.md](docs/development.md).
 
 ## Bluetooth
 
-Managed with `bluetui` (TUI). Run `bluetui` to scan and pair devices.
+Managed with Noctalia's Bluetooth panel (bar widget on laptops, also in the control center via `Mod+K`). `bluetoothctl` (from BlueZ) works as a CLI fallback.
 
 ## Notes
 
