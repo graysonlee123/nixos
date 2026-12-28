@@ -34,7 +34,7 @@ This repository contains my declarative NixOS system configuration, including:
 │   │   ├── network/                # networking, openssh, tailscale, mullvad
 │   │   ├── hardware/               # nvidia, bluetooth, fingerprint, audio...
 │   │   ├── security/               # 1password, clamav, keyring
-│   │   ├── desktop/                # noctalia, niri, thunar, vicinae
+│   │   ├── desktop/                # noctalia, niri, vicinae
 │   │   ├── gaming/                 # steam, gamemode
 │   │   └── services/               # headless services (jellyfin, caddy...)
 │   └── home/                       # Home Manager modules, grouped by category

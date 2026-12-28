@@ -88,7 +88,7 @@ in {
         (lib.mapAttrs' (
           name: srv: let
             fn = fileNameOf name srv;
-            # Also match raw HostName (e.g. IP typed into Thunar/lftp) so the
+            # Also match raw HostName (e.g. IP typed into a file manager/lftp) so the
             # right key/port apply. Skip if HostName is its own block.
             matchHostName = srv.hostName != null && !(enabledKeys ? ${srv.hostName});
             pattern =

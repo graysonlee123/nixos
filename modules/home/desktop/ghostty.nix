@@ -15,7 +15,7 @@
   # Launch windows with `ghostty +new-window` to reuse this instance.
   xdg.configFile."systemd/user/graphical-session.target.wants/app-com.mitchellh.ghostty.service".source = "${config.programs.ghostty.package}/share/systemd/user/app-com.mitchellh.ghostty.service";
 
-  # Default terminal for Terminal=true apps (GLib/Thunar, launchers)
+  # Default terminal for Terminal=true apps (GLib, launchers)
   xdg.terminal-exec = {
     enable = true;
     settings.default = ["com.mitchellh.ghostty.desktop"];

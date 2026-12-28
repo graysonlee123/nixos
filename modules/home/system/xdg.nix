@@ -14,7 +14,7 @@
   xdg.mimeApps.enable = true;
   xdg.mimeApps.defaultApplications = {
     # Directories
-    "inode/directory" = "thunar.desktop";
+    "inode/directory" = "dev.noctalia.luciole.desktop";
     # Video
     "video/mp4" = "vlc.desktop";
     "video/x-matroska" = "vlc.desktop";
@@ -48,8 +48,8 @@
     "application/xml" = "code.desktop";
 
     # Archives
-    "application/zip" = "org.gnome.FileRoller.desktop";
-    "application/x-compressed-tar" = "org.gnome.FileRoller.desktop";
+    "application/zip" = "dev.noctalia.luciole.desktop";
+    "application/x-compressed-tar" = "dev.noctalia.luciole.desktop";
   };
 
   xdg.userDirs = {
@@ -63,9 +63,10 @@
     publicShare = "${config.home.homeDirectory}/public";
     templates = "${config.home.homeDirectory}/templates";
     videos = "${config.home.homeDirectory}/videos";
+    projects = "${config.home.homeDirectory}/repos";
   };
 
-  # File manager sidebar (Thunar, GTK file pickers)
+  # GTK file picker sidebar
   gtk.gtk3.bookmarks = [
     "file://${config.xdg.userDirs.download} Downloads"
     "file://${config.xdg.userDirs.documents} Documents"
