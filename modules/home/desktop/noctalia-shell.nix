@@ -69,6 +69,11 @@
     };
   };
   isLaptop = osConfig.host.formFactor.type == "laptop";
+  barStart = [
+    "control-center"
+    "spacer"
+    "workspaces"
+  ];
 in {
   # Noctalia's own HM module (replaces HM's built-in one); adds `extraPackages`.
   imports = [inputs.noctalia.homeModules.default];
@@ -97,7 +102,7 @@ in {
 
     # Plugins. Replaces default sources: `official` pinned via flake input
     # (read directly, no fetch/update), `community` kept as git for the plugin store.
-    plugins.enabled = ["noctalia/screen_recorder"];
+    plugins.enabled = ["noctalia/screen_recorder" "noctalia/lyrics"];
     plugins.source = [
       {
         name = "official";
@@ -207,13 +212,12 @@ in {
     #   end    = system, info -> controls -> exit:
     #            tray | health | connections | levels | alerts | session (corner anchor)
     # Rarely-clicked toggles live in control center shortcuts, not the bar.
-    bar.default.start = [
-      "control-center"
-      "spacer"
-      "workspaces"
-      "spacer"
-      "media"
-    ];
+    bar.default.start = barStart;
+    # Media + lyrics only on the primary output's bar (per-monitor override).
+    bar.default.monitor.primary = {
+      match = osConfig.displays.primary.id;
+      start = barStart ++ ["spacer" "media" "spacer" "lyrics"];
+    };
     bar.default.center = ["clock" "divider" "weather"];
     bar.default.end =
       ["tray" "spacer"]
@@ -254,6 +258,7 @@ in {
     widget.session.glyph = "power";
     widget.clock.format = "{:%d/%m/%y} {:%H:%M:%S}";
     widget.media.hide_when_no_media = true;
+    widget.media.max_length = 300; # default 220
 
     widget.cpu.type = "sysmon";
     widget.cpu.stat = "cpu_usage";
@@ -276,6 +281,17 @@ in {
     widget.temp.show_value = false;
 
     widget.screen-recorder.type = "noctalia/screen_recorder:recorder";
+
+    # Synced lyrics for the active MPRIS player. Online lookups send track
+    # metadata to Deezer/MusicBrainz/lyrics providers. Only takes space while
+    # lyrics are playing; sized for small screens.
+    widget.lyrics = {
+      type = "noctalia/lyrics:bar";
+      auto_size = true;
+      max_width = 300;
+      hide_when_idle = true;
+      hide_when_no_lyrics = true;
+    };
 
     widget.network.show_label = false;
 
