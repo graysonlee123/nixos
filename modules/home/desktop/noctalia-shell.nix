@@ -68,6 +68,7 @@
       wave_thickness = 0.6;
     };
   };
+  isLaptop = osConfig.host.formFactor.type == "laptop";
 in {
   # Noctalia's own HM module (replaces HM's built-in one); adds `extraPackages`.
   imports = [inputs.noctalia.homeModules.default];
@@ -200,14 +201,14 @@ in {
     bar.default.margin_ends = 16;
     bar.default.padding = 14;
     bar.default.widget_spacing = 6;
+    # Layout system:
+    #   start  = navigate: control center (corner anchor), workspaces, media
+    #   center = time: clock, weather (nothing else)
+    #   end    = system, info -> controls -> exit:
+    #            tray | health | connections | levels | alerts | session (corner anchor)
+    # Rarely-clicked toggles live in control center shortcuts, not the bar.
     bar.default.start = [
       "control-center"
-      "settings"
-      "power_profile"
-      "nightlight"
-      "notifications"
-      "wallpaper"
-      "screen-recorder"
       "spacer"
       "workspaces"
       "spacer"
@@ -215,27 +216,30 @@ in {
     ];
     bar.default.center = ["clock" "divider" "weather"];
     bar.default.end =
-      [
-        "spacer"
-        "cpu"
-        "temp"
-        "ram"
-        "disk"
-        "spacer"
-        "tray"
-      ]
-      ++ (lib.optionals (osConfig.host.formFactor.type
-        == "laptop") [
-        "bluetooth"
-        "battery"
-        "brightness"
-      ])
-      ++ [
-        "volume"
-        "network"
-        "spacer"
-        "session"
-      ];
+      ["tray" "spacer"]
+      # Health
+      ++ ["cpu" "temp" "ram" "disk" "spacer"]
+      # Connections
+      ++ ["network"]
+      ++ lib.optionals isLaptop ["bluetooth"]
+      ++ ["spacer"]
+      # Levels
+      ++ ["volume"]
+      ++ lib.optionals isLaptop ["brightness" "battery"]
+      ++ ["spacer"]
+      # Alerts / activity
+      ++ ["notifications" "screen-recorder" "spacer"]
+      ++ ["session"];
+
+    # Control center Home shortcuts (max 6). Settings window: Mod+Comma (niri).
+    control_center.shortcuts = map (type: {inherit type;}) [
+      "power_profile"
+      "nightlight"
+      "caffeine"
+      "notification" # Do Not Disturb
+      "wallpaper"
+      "screen_recorder" # Left: record, right: replay buffer
+    ];
     bar.default.thickness = 34;
     bar.default.background_opacity = 0.66;
     bar.default.radius_top_left = 0;
@@ -274,6 +278,12 @@ in {
     widget.screen-recorder.type = "noctalia/screen_recorder:recorder";
 
     widget.network.show_label = false;
+
+    # Levels: icon only, percentage on hover.
+    widget.volume.peek = true;
+    widget.brightness.peek = true;
+    widget.battery.display_mode = "glyph";
+    widget.battery.peek = true;
 
     # Disable clipboard (handled by Vicinae).
     shell.clipboard_enabled = false;

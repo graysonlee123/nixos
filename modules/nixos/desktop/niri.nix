@@ -539,6 +539,7 @@ in {
         "Mod+Tab".spawn-sh = "noctalia msg window-switcher hold";
         "Mod+Shift+Tab".spawn-sh = "noctalia msg window-switcher hold reverse";
         "Mod+P".spawn-sh = "noctalia msg color-pick";
+        "Mod+Comma".spawn-sh = "noctalia msg settings-toggle";
 
         # Niri
         "Mod+W".focus-window-up = _: {};
