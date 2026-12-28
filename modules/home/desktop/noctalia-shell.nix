@@ -69,7 +69,7 @@
     };
   };
   isLaptop = osConfig.host.formFactor.type == "laptop";
-  barStart = ["workspaces"];
+  barStart = ["workspaces" "divider" "tray"];
 in {
   # Noctalia's own HM module (replaces HM's built-in one); adds `extraPackages`.
   imports = [inputs.noctalia.homeModules.default];
@@ -203,10 +203,10 @@ in {
     bar.default.padding = 14;
     bar.default.widget_spacing = 6;
     # Layout system:
-    #   start  = navigate: workspaces; media + lyrics on primary output only
+    #   start  = what's running: workspaces | tray; media + lyrics on primary output only
     #   center = hub: control center | clock | weather
     #   end    = system, info -> controls -> exit:
-    #            tray | health | connections | levels | alerts | session (corner anchor)
+    #            health | connections | levels | alerts | session (corner anchor)
     # Rarely-clicked toggles live in control center shortcuts, not the bar.
     bar.default.start = barStart;
     # Media + lyrics only on the primary output's bar (per-monitor override).
@@ -216,9 +216,8 @@ in {
     };
     bar.default.center = ["control-center" "divider" "clock" "divider" "weather"];
     bar.default.end =
-      ["tray" "divider"]
       # Health
-      ++ ["cpu" "temp" "ram" "disk" "divider"]
+      ["cpu" "temp" "ram" "disk" "divider"]
       # Connections
       ++ ["network"]
       ++ lib.optionals isLaptop ["bluetooth"]
