@@ -1,4 +1,6 @@
 {
+  inputs,
+  config,
   osConfig,
   lib,
   pkgs,
@@ -67,8 +69,20 @@
     };
   };
 in {
+  # Noctalia's own HM module (replaces HM's built-in one); adds `extraPackages`.
+  imports = [inputs.noctalia.homeModules.default];
+
+  # Plugin doesn't create its output dir.
+  systemd.user.tmpfiles.rules = ["d ${config.xdg.userDirs.videos}/recordings - - - -"];
+
   programs.noctalia.enable = true;
   programs.noctalia.package = osConfig.programs.noctalia.package;
+
+  # Added to Noctalia's PATH; plugin dependencies aren't installed from manifests.
+  programs.noctalia.extraPackages = [
+    osConfig.programs.gpu-screen-recorder.package # screen_recorder (system module adds KMS capability wrapper)
+    pkgs.slurp # screen_recorder region capture
+  ];
 
   # Noctalia reads both; check `settings.toml` if misaligned.
   #
@@ -79,6 +93,41 @@ in {
     backdrop.enabled = true;
     backdrop.blur_intensity = 0.66;
     backdrop.tint_intensity = 0.3;
+
+    # Plugins. Replaces default sources: `official` pinned via flake input
+    # (read directly, no fetch/update), `community` kept as git for the plugin store.
+    plugins.enabled = ["noctalia/screen_recorder"];
+    plugins.source = [
+      {
+        name = "official";
+        kind = "path";
+        location = "${inputs.noctalia-plugins}";
+        enabled = true;
+      }
+      {
+        name = "community";
+        kind = "git";
+        location = "https://github.com/noctalia-dev/community-plugins";
+        enabled = true;
+      }
+    ];
+
+    # Screen recorder plugin.
+    # Keybinds in modules/nixos/desktop/niri.nix. Recordings and replays share `directory`.
+    plugin_settings."noctalia/screen_recorder" = {
+      directory = "${config.xdg.userDirs.videos}/recordings";
+      video_source = "focused"; # Focused output via KMS; no portal prompt.
+      frame_rate = 60;
+      video_bitrate_mode = "vbr";
+      video_quality = "very_high";
+      # Separate tracks: 1 = system audio, 2 = mic.
+      audio_source = "custom";
+      custom_audio_sources = "default_output,default_input";
+      audio_codec = "opus";
+      replay_enabled = true;
+      replay_duration = 30;
+      replay_storage = "ram";
+    };
 
     # Bluetooth
     bluetooth.connect_when_enabled = true;
@@ -158,6 +207,7 @@ in {
       "nightlight"
       "notifications"
       "wallpaper"
+      "screen-recorder"
       "spacer"
       "workspaces"
       "spacer"
@@ -216,6 +266,8 @@ in {
 
     widget.temp.type = "sysmon";
     widget.temp.stat = "cpu_temp";
+
+    widget.screen-recorder.type = "noctalia/screen_recorder:recorder";
 
     # Disable clipboard (handled by Vicinae).
     shell.clipboard_enabled = false;

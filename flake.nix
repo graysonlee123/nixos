@@ -66,6 +66,13 @@
     # `follows` intentionally ignored, in order to hit binary cache. This does mean that
     # an additional copy of nixpkgs is used.
     noctalia.url = "github:noctalia-dev/noctalia?rev=102ad37c506cfa11607b041bb1f32e9c1cac1b36";
+
+    # https://github.com/noctalia-dev/official-plugins
+    #
+    # Served to Noctalia as a read-only `path` plugin source (no flake.nix upstream).
+    # Pick revisions whose plugins' `plugin_api` the pinned Noctalia supports.
+    noctalia-plugins.url = "github:noctalia-dev/official-plugins?rev=0f2a361af7d3e9fc3f7c23215ac7df2cfbcf9196";
+    noctalia-plugins.flake = false;
   };
 
   outputs = inputs: let

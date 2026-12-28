@@ -624,18 +624,18 @@ in {
         # Notifications
         "Mod+N".spawn-sh = "noctalia msg notification-clear-active";
 
-        # gpu-screen-recorder (modules/home/apps/gpu-screen-recorder.nix).
+        # Noctalia screen recorder plugin (modules/home/desktop/noctalia-shell.nix).
         "Mod+X" = _: {
-          props.hotkey-overlay-title = "gsr: Save";
-          content.spawn = ["gsr-save"];
+          props.hotkey-overlay-title = "Recorder: Save replay";
+          content.spawn-sh = "noctalia msg plugin noctalia/screen_recorder:service all replay-save";
         };
         "Mod+Shift+X" = _: {
-          props.hotkey-overlay-title = "gsr: Record";
-          content.spawn = ["gsr-record"];
+          props.hotkey-overlay-title = "Recorder: Toggle recording";
+          content.spawn-sh = "noctalia msg plugin noctalia/screen_recorder:service all toggle";
         };
         "Mod+Ctrl+X" = _: {
-          props.hotkey-overlay-title = "gsr: Toggle";
-          content.spawn = ["gsr-toggle"];
+          props.hotkey-overlay-title = "Recorder: Toggle replay buffer";
+          content.spawn-sh = "noctalia msg plugin noctalia/screen_recorder:service all replay-toggle";
         };
 
         # Region select, or fullscreen with alt.
