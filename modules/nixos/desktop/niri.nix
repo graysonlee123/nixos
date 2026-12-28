@@ -384,7 +384,7 @@ in {
             open-on-output = config.displays.secondary.id;
           }
           // lib.optionalAttrs (config.host.formFactor.type != "laptop") {
-            open-maximized-to-edges = true;
+            open-maximized = true;
           })
         # Steam secondary windows
         {
