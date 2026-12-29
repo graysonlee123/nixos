@@ -290,6 +290,17 @@ in {
       save_history = false;
     };
 
+    # Tidal Hi-Fi track-change pings: same treatment, and force a timeout so
+    # Electron's never-expire toasts still auto-dismiss.
+    notification.filter.tidal = {
+      enabled = true;
+      match = "tidal"; # substring of app name / desktop entry
+      show_toast = true;
+      play_sound = false;
+      save_history = false;
+      allow_permanent = false;
+    };
+
     # Bar
     bar.order = ["default" "lyrics"];
     bar.default.position = "top";
