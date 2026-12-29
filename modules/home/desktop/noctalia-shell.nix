@@ -348,6 +348,7 @@ in {
     bar.default.radius_bottom_left = 12;
     bar.default.radius_bottom_right = 12;
     bar.default.dead_zone.actions.left = "panel-toggle control-center";
+    bar.default.dead_zone.actions.right = "panel-toggle control-center notifications";
 
     # Lyrics bar: bottom of the primary output, media + lyrics. Shown and hidden
     # by lyricsBarWatcher; bar-hide on a bar without auto-hide also frees its
