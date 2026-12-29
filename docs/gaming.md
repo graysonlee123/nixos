@@ -42,7 +42,17 @@ gamescope -w 2560 -h 1440 -W 2560 -H 1440 -r 177 --fullscreen --adaptive-sync --
 
 VRR on DP-1 is always on in Niri (`displays.primary.variableRefreshRate` in `hosts/nostromo/configuration.nix`). On-demand via window rule didn't work: many games' gamescope windows have no app-id.
 
-Works with: PEAK, Potato Please, Leaf It Alone, RV There Yet.
+Works with: Potato Please, Leaf It Alone, RV There Yet.
+
+#### Known issue: nested Wayland backend stalls
+
+When nested in niri, gamescope 3.17 auto-selects its Wayland backend (`xdg_backend`). On Nostromo this can stall frame delivery: the game only updates when the mouse moves, with ladder-like vertical bar artifacts. VRR on or off makes no difference. The journal shows repeated:
+
+```
+[gamescope] [Error] xdg_backend: Compositor released us but we were not acquired. Oh no.
+```
+
+Workarounds: add `--backend sdl` to the gamescope command, or drop gamescope for that game.
 
 ### Corbelan (2880x1800)
 
@@ -64,6 +74,14 @@ If integer scaling doesn't work (game res doesn't divide evenly), use `fit` + `f
 
 ```
 gamescope -w <game_w> -h <game_h> -W 2880 -H 1800 -S fit -F fsr --fullscreen -- %command%
+```
+
+### PEAK
+
+Hit the gamescope stall above. Runs without gamescope, using the DX12 launch option ("Play PEAK using DX12"):
+
+```
+gamemoderun mangohud %command%
 ```
 
 ### Peggle Deluxe (800x600)
