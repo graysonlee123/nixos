@@ -69,6 +69,11 @@
     };
   };
   isLaptop = osConfig.host.formFactor.type == "laptop";
+  # Desktops idle 5x longer than laptops (no battery to save).
+  idleScale =
+    if isLaptop
+    then 1
+    else 5;
   # VRAM needs a dedicated GPU; integrated GPUs report it as unavailable.
   hasDedicatedGpu = lib.elem "nvidia" osConfig.services.xserver.videoDrivers;
   barStart = ["workspaces" "divider" "tray"];
@@ -229,18 +234,17 @@ in {
     bluetooth.connect_when_enabled = true;
     bluetooth.connection_notifications = true;
 
-    # 3:00: Lock session
-    # 5:00: Turn screen off
-    # 7:00: Suspend system
+    # Laptop:  3:00 lock, 5:00 screen off,  7:00 suspend
+    # Desktop: 5x longer: 15:00 lock, 25:00 screen off, 35:00 suspend
     idle.behavior_order = ["lock" "screen-off" "suspend"];
     idle.pre_action_fade_seconds = 0;
-    idle.behavior.lock.timeout = 180;
+    idle.behavior.lock.timeout = idleScale * 180;
     idle.behavior.lock.action = "lock";
     idle.behavior.lock.enabled = true;
-    idle.behavior.screen-off.timeout = 180 + 120;
+    idle.behavior.screen-off.timeout = idleScale * (180 + 120);
     idle.behavior.screen-off.action = "screen_off";
     idle.behavior.screen-off.enabled = true;
-    idle.behavior.suspend.timeout = 180 + 120 + 120;
+    idle.behavior.suspend.timeout = idleScale * (180 + 120 + 120);
     idle.behavior.suspend.action = "lock_and_suspend";
     idle.behavior.suspend.enabled = true;
 
