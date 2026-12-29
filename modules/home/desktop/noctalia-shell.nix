@@ -159,6 +159,32 @@ in {
   # Home Manager output: ~/.config/noctalia/config.toml
   # GUI, non-declarative overrides: ~/.local/state/noctalia/settings.toml
   programs.noctalia.settings = {
+    # Calendar accounts with `noctalia.enable`, as local vdir accounts (synced by
+    # vdirsyncer). Home Manager's own noctalia module does this, but Noctalia's
+    # module disables it, so the option alone does nothing. Account ids must be
+    # lowercase; color comes from khal (`#RRGGBBAA`, trimmed to `#RRGGBB`).
+    calendar = let
+      calendars =
+        lib.filterAttrs (
+          _: account: account.noctalia.enable && account.local.type == "filesystem"
+        )
+        config.accounts.calendar.accounts;
+    in
+      lib.mkIf (calendars != {}) {
+        enabled = true;
+        account = lib.mapAttrs' (_: account:
+          lib.nameValuePair (lib.toLower account.name) {
+            inherit (account) name;
+            type = "vdir";
+            inherit (account.local) path;
+            color =
+              if account.khal.enable && account.khal.color != null
+              then lib.substring 0 7 account.khal.color
+              else "primary";
+          })
+        calendars;
+      };
+
     # Niri backdrop
     backdrop.enabled = true;
     backdrop.blur_intensity = 0.66;
