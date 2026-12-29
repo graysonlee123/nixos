@@ -626,6 +626,18 @@ in {
           content.spawn = ["ghostty" "+new-window"];
         };
 
+        # Discord (Vesktop keybind socket; no-op when Vesktop isn't running).
+        "Mod+Ctrl+M" = _: {
+          props.repeat = false;
+          props.hotkey-overlay-title = "Discord: Toggle mute";
+          content.spawn = ["vesktop" "--run-shortcut" "toggleMute"];
+        };
+        "Mod+Ctrl+D" = _: {
+          props.repeat = false;
+          props.hotkey-overlay-title = "Discord: Toggle deafen";
+          content.spawn = ["vesktop" "--run-shortcut" "toggleDeafen"];
+        };
+
         # Notifications
         "Mod+N".spawn-sh = "noctalia msg notification-clear-active";
 
