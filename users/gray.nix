@@ -95,12 +95,12 @@
         user = "nginx";
         port = 2222;
       };
-      "spiritelectronics.com" = {
+      "spiritelectronics.com-staging-insp" = {
         enable = config.host.formFactor.type != "server";
-        hostName = "35.236.219.140";
+        hostName = "129.158.227.201";
         publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOhPbSBruCX3yqbCoTTbeSu+60D7vSPLafAw/JkT+iZC ${inspryEmail}";
         user = "spiritelectronicscom";
-        port = 56546;
+        port = 57435;
       };
     };
   };
