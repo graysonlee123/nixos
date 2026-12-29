@@ -294,8 +294,8 @@ in {
       save_history = false;
     };
 
-    # Tidal Hi-Fi track-change pings: same treatment, and force a timeout so
-    # Electron's never-expire toasts still auto-dismiss.
+    # Tidal Hi-Fi: same treatment. allow_permanent = false gives toasts that ask
+    # never to expire the default timeout, so they always auto-dismiss.
     notification.filter.tidal = {
       enabled = true;
       match = "tidal"; # substring of app name / desktop entry

@@ -626,7 +626,7 @@ in {
           content.spawn = ["ghostty" "+new-window"];
         };
 
-        # Discord (Vesktop keybind socket; no-op when Vesktop isn't running).
+        # Discord via `vesktop --run-shortcut` (docs/vesktop.md). Exits 1 if Vesktop isn't running.
         "Mod+Ctrl+M" = _: {
           props.repeat = false;
           props.hotkey-overlay-title = "Discord: Toggle mute";
