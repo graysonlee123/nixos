@@ -72,12 +72,78 @@
   # VRAM needs a dedicated GPU; integrated GPUs report it as unavailable.
   hasDedicatedGpu = lib.elem "nvidia" osConfig.services.xserver.videoDrivers;
   barStart = ["workspaces" "divider" "tray"];
+
+  # Noctalia can't show a bar based on content, and the lyrics plugin's state is
+  # private to it. So the `lyrics` bar follows MPRIS playback instead: shown while
+  # a player is Playing, hidden a few seconds after it pauses or stops.
+  lyricsBarWatcher = pkgs.writeShellApplication {
+    name = "noctalia-lyrics-bar";
+    runtimeInputs = [pkgs.playerctl osConfig.programs.noctalia.package];
+    text = ''
+      # Seconds to wait after a pause or stop before hiding the bar.
+      HIDE_DELAY=5
+
+      # Process ID of the waiting "hide later" timer. Empty when no timer runs.
+      hide_timer=""
+
+      # "|| true": keep going if Noctalia isn't running yet.
+      show_bar() {
+        noctalia msg bar-show lyrics >/dev/null 2>&1 || true
+      }
+
+      hide_bar() {
+        noctalia msg bar-hide lyrics >/dev/null 2>&1 || true
+      }
+
+      # Stop the timer before it fires, so the bar stays up.
+      cancel_hide_timer() {
+        if [ -n "$hide_timer" ]; then
+          kill "$hide_timer" 2>/dev/null || true
+          hide_timer=""
+        fi
+      }
+
+      # Start a timer in the background: wait, then hide the bar.
+      # "&" runs it in the background; "$!" is its process ID.
+      start_hide_timer() {
+        cancel_hide_timer
+        (sleep "$HIDE_DELAY" && hide_bar) &
+        hide_timer=$!
+      }
+
+      # Start hidden. playerctl prints the current status first, then one line
+      # per change: Playing, Paused, Stopped, or empty when the player closes.
+      hide_bar
+      playerctl --follow status 2>/dev/null | while read -r status; do
+        if [ "$status" = "Playing" ]; then
+          cancel_hide_timer
+          show_bar
+        else
+          start_hide_timer
+        fi
+      done
+    '';
+  };
 in {
   # Noctalia's own HM module (replaces HM's built-in one); adds `extraPackages`.
   imports = [inputs.noctalia.homeModules.default];
 
   # Plugin doesn't create its output dir.
   systemd.user.tmpfiles.rules = ["d ${config.xdg.userDirs.videos}/recordings - - - -"];
+
+  systemd.user.services.noctalia-lyrics-bar = {
+    Unit = {
+      Description = "Show the Noctalia lyrics bar while media plays";
+      PartOf = ["graphical-session.target"];
+      After = ["graphical-session.target"];
+    };
+    Service = {
+      ExecStart = lib.getExe lyricsBarWatcher;
+      Restart = "always";
+      RestartSec = 2;
+    };
+    Install.WantedBy = ["graphical-session.target"];
+  };
 
   programs.noctalia.enable = true;
   programs.noctalia.package = osConfig.programs.noctalia.package;
@@ -199,23 +265,18 @@ in {
     };
 
     # Bar
-    bar.order = ["default"];
+    bar.order = ["default" "lyrics"];
     bar.default.position = "top";
     bar.default.margin_ends = 16;
     bar.default.padding = 14;
     bar.default.widget_spacing = 6;
     # Layout system:
-    #   start  = what's running: workspaces | tray; media + lyrics on primary output only
+    #   start  = what's running: workspaces | tray
     #   center = hub: control center | clock | weather
     #   end    = system, info -> controls -> exit:
     #            health | connections | levels | alerts | session (corner anchor)
     # Rarely-clicked toggles live in control center shortcuts, not the bar.
     bar.default.start = barStart;
-    # Media + lyrics only on the primary output's bar (per-monitor override).
-    bar.default.monitor.primary = {
-      match = osConfig.displays.primary.id;
-      start = barStart ++ ["spacer" "media" "spacer" "lyrics"];
-    };
     bar.default.center = ["control-center" "divider" "clock" "divider" "weather"];
     bar.default.end =
       # Health
@@ -250,6 +311,27 @@ in {
     bar.default.radius_bottom_left = 12;
     bar.default.radius_bottom_right = 12;
     bar.default.dead_zone.actions.left = "panel-toggle control-center";
+
+    # Lyrics bar: bottom of the primary output, media + lyrics. Shown and hidden
+    # by lyricsBarWatcher; bar-hide on a bar without auto-hide also frees its
+    # reserved space.
+    bar.lyrics.position = "bottom";
+    bar.lyrics.enabled = false;
+    bar.lyrics.monitor.primary = {
+      match = osConfig.displays.primary.id;
+      enabled = true;
+    };
+    bar.lyrics.start = ["media"];
+    bar.lyrics.center = ["lyrics"];
+    bar.lyrics.end = [];
+    bar.lyrics.margin_ends = 16;
+    bar.lyrics.padding = 14;
+    bar.lyrics.thickness = 34;
+    bar.lyrics.background_opacity = 0.66;
+    bar.lyrics.radius_top_left = 12;
+    bar.lyrics.radius_top_right = 12;
+    bar.lyrics.radius_bottom_left = 0;
+    bar.lyrics.radius_bottom_right = 0;
 
     # Widgets
     widget.audio_visualizer.show_wave = true;
@@ -287,12 +369,12 @@ in {
     widget.screen-recorder.type = "noctalia/screen_recorder:recorder";
 
     # Synced lyrics for the active MPRIS player. Online lookups send track
-    # metadata to Deezer/MusicBrainz/lyrics providers. Only takes space while
-    # lyrics are playing; sized for small screens.
+    # metadata to Deezer/MusicBrainz/lyrics providers. Lives alone in the
+    # center of the lyrics bar, so it can be wider.
     widget.lyrics = {
       type = "noctalia/lyrics:bar";
       auto_size = true;
-      max_width = 300;
+      max_width = 800;
       hide_when_idle = true;
       hide_when_no_lyrics = true;
     };
