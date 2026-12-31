@@ -168,8 +168,13 @@ in {
     bluetooth.connect_when_enabled = true;
     bluetooth.connection_notifications = true;
 
-    # Laptop:  3:00 lock, 5:00 screen off,  7:00 suspend
-    # Desktop: 5x longer: 15:00 lock, 25:00 screen off, 35:00 suspend
+    # Laptop:  3:00 lock, 5:00 screen off, 7:00 suspend
+    # Desktop: 15:00 lock, 25:00 screen off, 27:00 suspend
+    #
+    # Screen off -> suspend stays 2:00 on all machines (not scaled). On Nostromo
+    # (NVIDIA 620, kernel suspend notifiers), a 10:00 gap made resume hang:
+    # "nvidia-modeset: Lost display notification", no "PM: suspend exit", and
+    # the displays stayed dark. Likely the monitors enter deep standby.
     idle.behavior_order = ["lock" "screen-off" "suspend"];
     idle.pre_action_fade_seconds = 0;
     idle.behavior.lock.timeout = idleScale * 180;
@@ -178,7 +183,7 @@ in {
     idle.behavior.screen-off.timeout = idleScale * (180 + 120);
     idle.behavior.screen-off.action = "screen_off";
     idle.behavior.screen-off.enabled = true;
-    idle.behavior.suspend.timeout = idleScale * (180 + 120 + 120);
+    idle.behavior.suspend.timeout = idleScale * (180 + 120) + 120;
     idle.behavior.suspend.action = "lock_and_suspend";
     idle.behavior.suspend.enabled = true;
 
