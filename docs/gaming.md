@@ -137,3 +137,32 @@ gamemoderun %command%
 ```
 
 GameScope isn't needed.
+
+### Control Ultimate Edition
+
+Set Steam's launch option to:
+
+```
+MANGOHUD_CONFIG="read_cfg,fps_limit=177" gamemoderun mangohud %command%
+```
+
+In-game settings, under Options → Display:
+
+- Monitor → Display Mode: Fullscreen
+- Monitor → Resolution: 2560x1440
+- Monitor → NVIDIA DLSS: On
+- Monitor → VSync: Off
+- Quality → Quality Preset: Custom
+- Quality → Far Object Detail (LOD): High
+- Quality → Texture Resolution: High
+- Quality → Texture Filtering: High
+- Quality → Shadow Resolution: Low
+- Quality → Shadow Filtering: Medium
+- Quality → Volumetric Lighting: Medium
+- Quality → Foliage Quality: Medium
+- Quality → SSAO: On
+- Quality → Screen Space Reflections Quality: Medium
+- Quality → Global Reflections: High
+- Quality → Post-Processing Quality: Auto
+- Quality → MSAA: Off
+- Ray Tracing → Ray Tracing Preset: Off
